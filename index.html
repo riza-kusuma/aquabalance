@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBalance — Misi Menjaga Keseimbangan Cairan Tubuh</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        paper: '#FAF9F6',
+                        ink: '#1A1D1E',
+                        muted: '#5C6366',
+                        stone: '#E5E5E0',
+                        mineral: {
+                            DEFAULT: '#0E6BA8',
+                            light: '#EBF4FA',
+                            dark: '#094B75'
+                        },
+                        sage: {
+                            DEFAULT: '#2D6A4F',
+                            light: '#EAF4EF',
+                            soft: '#D8EBE2'
+                        },
+                        amberwarm: {
+                            DEFAULT: '#B45309',
+                            light: '#FEF3C7'
+                        },
+                        crimsonwarm: {
+                            DEFAULT: '#991B1B',
+                            light: '#FEE2E2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           1. GAYA DASAR & TEKSTUR EDITORIAL ORGANIK
+           ========================================================= */
+        body {
+            background-color: #FAF9F6;
+            color: #1A1D1E;
+            background-image: radial-gradient(#E5E5E0 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+
+        .editorial-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E5E0;
+            box-shadow: 0 4px 20px -2px rgba(26, 29, 30, 0.03), 0 1px 3px 0 rgba(26, 29, 30, 0.02);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        /* =========================================================
+           2. VISUALISASI BEJANA AIR (BOTOL KACA EDITORIAL)
+           ========================================================= */
+        .vessel-wrapper {
+            position: relative;
+            width: 190px;
+            height: 270px;
+            border-radius: 44px 44px 36px 36px;
+            background: #F4F3EF;
+            border: 2px solid #D8D7D0;
+            box-shadow: inset 0 4px 14px rgba(26, 29, 30, 0.05);
+            overflow: hidden;
+        }
+
+        /* Garis Takaran Mililiter pada Bejana */
+        .vessel-tick {
+            position: absolute;
+            right: 14px;
+            width: 14px;
+            height: 1.5px;
+            background-color: rgba(26, 29, 30, 0.18);
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .water-level {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(180deg, #1E88C7 0%, #0E6BA8 100%);
+            transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 5;
+        }
+
+        .wave-svg {
+            position: absolute;
+            top: -16px;
+            left: 0;
+            width: 200%;
+            height: 18px;
+            background-repeat: repeat-x;
+            background-size: 50% 18px;
+        }
+
+        .wave-primary {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%231E88C7'/%3E%3C/svg%3E");
+            animation: waveFlow 4s linear infinite;
+            z-index: 6;
+        }
+
+        .wave-secondary {
+            top: -19px;
+            opacity: 0.45;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%230E6BA8'/%3E%3C/svg%3E");
+            animation: waveFlowReverse 6s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes waveFlow {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes waveFlowReverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* =========================================================
+           3. TITIK HOTSPOT ANATOMI TUBUH INTERAKTIF
+           ========================================================= */
+        .hotspot-dot {
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center;
+        }
+
+        .hotspot-dot:hover {
+            transform: scale(1.22);
+        }
+
+        .hotspot-pulse {
+            animation: gentlePulse 2.6s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); opacity: 0.45; }
+            50% { transform: scale(1.75); opacity: 0; }
+        }
+
+        /* =========================================================
+           4. LAYAR PEMBUKA SINEMATIK (VIDEO-STYLE INTRO)
+           ========================================================= */
+        #cinematic-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: #FAF9F6;
+            background-image: radial-gradient(#E5E5E0 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+        }
+
+        #cinematic-intro.intro-hidden {
+            opacity: 0;
+            transform: scale(1.04);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           SPLASH SCREEN AQUABALANCE — TETES AIR (TANPA TEKS)
+           Empat gerakan geometri berurutan: geser, cermin, putar,
+           perbesar. Digerakkan JS (geoFrame) agar mulus.
+           ========================================================= */
+        #cinematic-intro {
+            background-image: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F3F9FC 50%, #E2F0F8 100%) !important;
+            background-size: auto !important;
+        }
+        .geo-stage { position: relative; z-index: 10; width: 100%; padding: 0 12px; display: flex; flex-direction: column; align-items: center; }
+        .geo-prog { width: 160px; height: 4px; margin-top: 1.5rem; background: #E5E5E0; border-radius: 99px; overflow: hidden; }
+        .geo-prog > div { height: 100%; background: #0E6BA8; border-radius: 99px; }
+        .geometry-scene {
+            position: relative;
+            width: min(96vw, 660px, calc(60vh * 1.263));
+            aspect-ratio: 480 / 380;
+            margin: 0 auto;
+        }
+        .geometry-scene svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .geo-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: .25rem;
+        }
+        .geo-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #CFE0E9;
+            transition: all .6s cubic-bezier(.22,1,.36,1);
+        }
+        .geo-dot[data-state="active"] { width: 30px; background: var(--c); }
+        .geo-dot[data-state="done"] { background: var(--c); opacity: .5; }
+        .geo-go {
+            position: relative;
+            width: 56px;
+            height: 56px;
+            margin-top: 1.4rem;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: #1A1D1E;
+            box-shadow: 0 14px 30px -10px rgba(14,107,168,.55);
+            transition: background .3s ease, transform .2s ease;
+        }
+        .geo-go:hover { background: #0E6BA8; }
+        .geo-go:active { transform: scale(.94); }
+        .geo-go::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            border: 2px solid rgba(14,107,168,.45);
+            animation: geoGoPulse 2.2s ease-out infinite;
+        }
+        .geo-go svg { width: 22px; height: 22px; transition: transform .3s ease; }
+        .geo-go:hover svg { transform: translateX(3px); }
+        @keyframes geoGoPulse {
+            0%   { transform: scale(1);   opacity: .8; }
+            100% { transform: scale(1.7); opacity: 0; }
+        }
+
+        /* ---------- Transisi masuk: tetes jatuh → riak air → website ---------- */
+        #aqua-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 120;
+            pointer-events: none;
+            display: none;
+        }
+        .geo-leaving .geo-dots,
+        .geo-leaving .geo-go,
+        .geo-leaving .geo-prog {
+            animation: geoLeave .4s ease forwards !important;
+            pointer-events: none;
+        }
+        @keyframes geoLeave { to { opacity: 0; transform: translateY(14px); } }
+        @keyframes siteDown { from { opacity: 0; transform: translateY(-28px); } to { opacity: 1; transform: none; } }
+        @keyframes siteRise { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+        body.site-entering header { animation: siteDown .85s cubic-bezier(.22,1,.36,1) both; }
+        body.site-entering main > section { animation: siteRise 1s cubic-bezier(.22,1,.36,1) both; }
+        body.site-entering main > section:nth-child(1) { animation-delay: .2s; }
+        body.site-entering main > section:nth-child(2) { animation-delay: .38s; }
+        body.site-entering main > section:nth-child(3) { animation-delay: .56s; }
+        body.site-entering footer { animation: siteRise 1s .7s cubic-bezier(.22,1,.36,1) both; }
+
+        /* Animasi Munculnya Tipografi Editorial Bertahap */
+        .intro-reveal-1 {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: textFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+        }
+
+        .intro-reveal-2 {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: textFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards;
+        }
+
+        .intro-reveal-3 {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: textFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+        }
+
+        @keyframes textFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Garis Progress Sinematik di Bawah */
+        .intro-progress-fill {
+            width: 0%;
+            animation: progressSweep 16.6s linear forwards;
+        }
+
+        @keyframes progressSweep {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #D5D4CD; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B0AFA6; }
+    </style>
+</head>
+<body class="antialiased selection:bg-mineral-light selection:text-mineral">
+
+    <!-- =========================================================
+         LAYAR PEMBUKA SINEMATIK (VIDEO-STYLE OPENING)
+         ========================================================= -->
+    <!-- #region INTRO -->
+    <div id="cinematic-intro" aria-label="Pembukaan AquaBalance">
+        <div class="geo-stage">
+            <div class="geometry-scene" role="img" aria-label="Animasi tetes air yang bergerak dinamis sebagai visual pembuka AquaBalance">
+                <svg id="geo-svg" viewBox="-240 -190 480 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="geoDropGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#9BE0F5"/>
+                            <stop offset=".5" stop-color="#2799CF"/>
+                            <stop offset="1" stop-color="#0A5C94"/>
+                        </linearGradient>
+                        <radialGradient id="geoGlowGrad">
+                            <stop offset="0" stop-color="#8ED8F2" stop-opacity=".75"/>
+                            <stop offset="1" stop-color="#8ED8F2" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="geoAura0"><stop offset="0" stop-color="#1E88C7" stop-opacity=".30"/><stop offset="1" stop-color="#1E88C7" stop-opacity="0"/></radialGradient>
+                        <radialGradient id="geoAura1"><stop offset="0" stop-color="#3FA97C" stop-opacity=".28"/><stop offset="1" stop-color="#3FA97C" stop-opacity="0"/></radialGradient>
+                        <radialGradient id="geoAura2"><stop offset="0" stop-color="#F59E0B" stop-opacity=".26"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+                        <radialGradient id="geoAura3"><stop offset="0" stop-color="#14B8B8" stop-opacity=".28"/><stop offset="1" stop-color="#14B8B8" stop-opacity="0"/></radialGradient>
+                        <path id="geoDropPath" d="M0 -27C5 -16 17 -8 17 6A17 17 0 0 1 -17 6C-17 -8 -5 -16 0 -27Z"/>
+                    </defs>
+
+                    <!-- Cahaya latar yang berganti warna tiap tahap -->
+                    <circle class="geo-aura" r="270" fill="url(#geoAura0)" opacity="0"/>
+                    <circle class="geo-aura" r="270" fill="url(#geoAura1)" opacity="0"/>
+                    <circle class="geo-aura" r="270" fill="url(#geoAura2)" opacity="0"/>
+                    <circle class="geo-aura" r="270" fill="url(#geoAura3)" opacity="0"/>
+
+                    <!-- Gelembung melayang (diisi JS) -->
+                    <g id="geo-bubbles"></g>
+
+                    <!-- Denyut warna saat tiap tahap dimulai -->
+                    <circle id="geo-pulse" r="0" fill="#1E88C7" opacity="0"/>
+
+                    <!-- Riak saat tetes jatuh -->
+                    <ellipse id="geo-impact" cx="-170" cy="92" rx="0" ry="0" fill="#2799CF" opacity="0"/>
+
+                    <!-- Finale: cahaya + gelombang lembut -->
+                    <g id="geo-fin" opacity="0">
+                        <circle id="geo-glow" r="140" fill="url(#geoGlowGrad)"/>
+                        <circle class="geo-rip" r="40" fill="#2799CF" fill-opacity="0"/>
+                        <circle class="geo-rip" r="40" fill="#2799CF" fill-opacity="0"/>
+                        <circle class="geo-rip" r="40" fill="#2799CF" fill-opacity="0"/>
+                    </g>
+
+                    <!-- Jejak bayangan (diisi JS) -->
+                    <g id="geo-trail"></g>
+
+                    <!-- Tetes air -->
+                    <g id="geo-drop" opacity="0">
+                        <use href="#geoDropPath" fill="url(#geoDropGrad)"/>
+                        <path d="M-10 2C-11 7 -8 12 -3 14" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="0" cy="-11" r="2" fill="#fff" fill-opacity=".9"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="geo-dots" aria-hidden="true">
+                <span class="geo-dot" style="--c:#0E6BA8" data-state="pending"></span>
+                <span class="geo-dot" style="--c:#2D6A4F" data-state="pending"></span>
+                <span class="geo-dot" style="--c:#B45309" data-state="pending"></span>
+                <span class="geo-dot" style="--c:#0F8B8D" data-state="pending"></span>
+            </div>
+
+            <button type="button" onclick="enterMainApp()" aria-label="Masuk ke aplikasi" class="geo-go intro-reveal-1">
+                <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </button>
+
+            <div class="intro-reveal-3 geo-prog">
+                <div id="intro-progress-bar" class="intro-progress-fill"></div>
+            </div>
+        </div>
+    </div>
+    
+<canvas id="aqua-canvas"></canvas>
+    <!-- #endregion INTRO -->
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Modal Pengaturan Target Harian & Kalkulator Berat Badan -->
+    <div id="target-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 border border-stone shadow-2xl max-h-[90vh] overflow-y-auto">
+            <h3 class="font-serif text-xl font-bold text-ink mb-1">Kalkulator & Target Harian</h3>
+            <p class="text-xs text-muted mb-5">Sesuaikan kebutuhan cairan berdasarkan berat badan dan aktivitas fisik Anda, atau atur angka manual.</p>
+            
+            <div class="space-y-4 mb-6">
+                <!-- Input Berat Badan -->
+                <div class="p-4 rounded-2xl bg-paper border border-stone">
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="modal-weight-input" class="text-xs font-semibold uppercase tracking-wider text-ink">Berat Badan (kg)</label>
+                        <span id="modal-weight-badge" class="font-serif font-bold text-base text-mineral">60 kg</span>
+                    </div>
+                    <input type="range" id="modal-weight-slider" min="30" max="150" value="60" oninput="syncModalWeight(this.value)"
+                        class="w-full accent-mineral cursor-pointer mb-2">
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="modal-weight-input" min="30" max="150" value="60" oninput="syncModalWeight(this.value)"
+                            class="w-24 px-3 py-1.5 rounded-xl bg-white border border-stone text-sm font-semibold text-ink outline-none focus:border-mineral">
+                        <select id="modal-activity-select" onchange="recalculateModalPreview()" class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-stone text-xs font-medium text-ink outline-none focus:border-mineral">
+                            <option value="0">Aktivitas Ringan (+0 ml)</option>
+                            <option value="350">Aktivitas Sedang (+350 ml)</option>
+                            <option value="700">Aktivitas Berat/Olahraga (+700 ml)</option>
+                        </select>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-stone/80 flex items-center justify-between text-[11px] text-muted">
+                        <span>Minimal: <strong id="modal-calc-min" class="text-ink">1.800 ml</strong></span>
+                        <span>Optimal: <strong id="modal-calc-opt" class="text-sage">2.100 ml</strong></span>
+                        <span>Batas Aman: <strong id="modal-calc-max" class="text-amberwarm">3.000 ml</strong></span>
+                    </div>
+                    <button type="button" onclick="applyModalCalcToInput()" class="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-mineral-light hover:bg-mineral/15 text-mineral font-semibold text-xs transition">
+                        Gunakan Rekomendasi Optimal (<span id="modal-btn-opt-val">2.100 ml</span>)
+                    </button>
+                </div>
+
+                <!-- Input Volume Target Manual -->
+                <div>
+                    <label for="input-daily-target" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Volume Target Diterapkan (ml)</label>
+                    <input type="number" id="input-daily-target" min="500" max="8000" step="50" value="2100"
+                        class="w-full px-4 py-3 rounded-2xl bg-paper border border-stone focus:border-mineral outline-none font-serif font-bold text-xl text-ink">
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeTargetModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-paper hover:bg-stone/50 text-ink border border-stone font-medium text-sm transition">Batal</button>
+                <button onclick="saveDailyTarget()" class="flex-1 py-2.5 px-4 rounded-xl bg-ink hover:bg-ink/90 text-white font-medium text-sm transition">Simpan Target</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Notifikasi Jeda Pengingat Minum -->
+    <div id="reminder-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-7 border border-stone shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-2xl bg-mineral-light text-mineral flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-sage">Jeda Hidrasi Berkala</span>
+            <h3 class="font-serif text-xl font-bold text-ink mt-1">Waktunya Minum Air</h3>
+            <p class="text-xs text-muted mt-2 mb-6 leading-relaxed">
+                Ambil jeda sejenak dan teguk air secara perlahan untuk menjaga fokus otak serta kelancaran sirkulasi darah Anda.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+                <button onclick="drinkFromReminder(150)" class="py-2.5 px-3 rounded-xl bg-paper hover:bg-mineral-light border border-stone text-xs font-semibold text-ink transition">
+                    +150 ml (Cangkir)
+                </button>
+                <button onclick="drinkFromReminder(250)" class="py-2.5 px-3 rounded-xl bg-mineral hover:bg-mineral-dark text-white text-xs font-semibold transition">
+                    +250 ml (1 Gelas)
+                </button>
+            </div>
+            <button onclick="closeReminderModal()" class="w-full py-2 text-xs font-medium text-muted hover:text-ink transition">
+                Nanti Saja
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         HEADER EDITORIAL
+         ========================================================= -->
+    <!-- #region HEADER -->
+    <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-stone">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-18 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-full bg-mineral text-white flex items-center justify-center shadow-xs">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-serif font-bold text-xl text-ink tracking-tight">AquaBalance</h1>
+                        <span class="hidden sm:inline-block text-[11px] font-medium text-sage bg-sage-light px-2.5 py-0.5 rounded-full">Pusat Hidrasi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span id="current-date-badge" class="hidden md:inline-block text-xs font-medium text-muted">
+                    Hari Ini
+                </span>
+                <span class="hidden md:inline-block text-stone">|</span>
+                <button type="button" onclick="replayIntro()" title="Putar Ulang Pembuka" class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink bg-paper hover:bg-stone/50 border border-stone px-3 py-2 rounded-full transition">
+                    <svg class="w-3.5 h-3.5 text-mineral" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Pembuka</span>
+                </button>
+                <button onclick="openTargetModal()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink bg-white hover:bg-mineral-light/60 border border-stone px-4 py-2 rounded-full transition active:scale-98">
+                    <span class="w-2 h-2 rounded-full bg-mineral"></span>
+                    <span>Target: <strong id="header-target-text" class="font-semibold">2.000 ml</strong></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- #endregion HEADER -->
+
+    <!-- =========================================================
+         KONTEN UTAMA
+         ========================================================= -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-10">
+
+        <!-- #region SECTION 1: PELACAK HARIAN & PENGINGAT -->
+        <!-- BAGIAN 1: PELACAK HIDRASI HARIAN & PENGINGAT -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+            
+            <!-- Kolom Kiri (7 Kolom): Bejana Air & Kontrol Asupan -->
+            <div class="lg:col-span-7 editorial-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-start justify-between gap-3 pb-6 border-b border-stone/70">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-mineral">Asupan Cairan Hari Ini</span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Keseimbangan Cairan Tubuh</h2>
+                        </div>
+                        <div class="text-right">
+                            <span id="hydration-phase-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amberwarm-light text-amberwarm">
+                                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                Fase Awal Hari
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Area Tengah: Bejana Air SVG & Statistik Angka -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center my-7">
+                        <!-- Visualisasi Bejana Kaca -->
+                        <div class="sm:col-span-5 flex justify-center">
+                            <div class="vessel-wrapper flex items-center justify-center">
+                                <!-- Garis Takaran -->
+                                <div class="vessel-tick" style="bottom: 25%;"></div>
+                                <div class="vessel-tick" style="bottom: 50%; width: 20px;"></div>
+                                <div class="vessel-tick" style="bottom: 75%;"></div>
+
+                                <!-- Air Bergerak -->
+                                <div id="water-fill-bar" class="water-level" style="height: 0%;">
+                                    <div class="wave-svg wave-primary"></div>
+                                    <div class="wave-svg wave-secondary"></div>
+                                </div>
+
+                                <!-- Persentase di Tengah Bejana -->
+                                <div class="relative z-20 text-center select-none px-3 py-1.5 rounded-2xl bg-white/85 backdrop-blur-xs border border-stone/60 shadow-xs">
+                                    <span id="percentage-display" class="font-serif text-3xl font-bold text-ink">0%</span>
+                                    <p class="text-[10px] font-semibold uppercase tracking-wider text-muted mt-0.5">Dari Optimal</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Angka & Status -->
+                        <div class="sm:col-span-7 space-y-4 text-center sm:text-left">
+                            <div>
+                                <p class="text-xs font-medium text-muted mb-1">Total Volume Diminum</p>
+                                <div class="flex items-baseline justify-center sm:justify-start gap-2">
+                                    <span id="current-ml-display" class="font-serif text-4xl sm:text-5xl font-bold text-ink">0</span>
+                                    <span class="text-base font-medium text-muted">/ <span id="target-ml-display">2.100</span> ml</span>
+                                </div>
+                            </div>
+
+                            <!-- Pita Indikator Zona Minimal - Optimal - Batas Aman -->
+                            <div class="p-3.5 rounded-2xl bg-paper border border-stone/80 space-y-2">
+                                <div class="flex items-center justify-between text-[11px]">
+                                    <span class="text-muted">Minimal (<strong id="zone-min-label" class="text-ink">1.800 ml</strong>)</span>
+                                    <span class="text-muted">Batas Aman (<strong id="zone-max-label" class="text-amberwarm">3.000 ml</strong>)</span>
+                                </div>
+                                <div class="w-full h-2 bg-stone/70 rounded-full overflow-hidden flex">
+                                    <div id="zone-progress-bar" class="h-full bg-mineral transition-all duration-500" style="width: 0%;"></div>
+                                </div>
+                                <p id="hydration-status-msg" class="text-xs text-muted leading-relaxed pt-0.5">
+                                    Mulailah dengan segelas air putih untuk mengaktifkan kembali metabolisme setelah tidur malam.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-center sm:justify-start gap-5 text-xs">
+                                <div>
+                                    <span class="text-muted block">Setara Gelas (250ml)</span>
+                                    <strong class="text-ink font-semibold text-sm"><span id="glass-count">0</span> / <span id="glass-target">8</span> gelas</strong>
+                                </div>
+                                <div class="h-7 w-px bg-stone"></div>
+                                <div>
+                                    <span class="text-muted block">Status Zona</span>
+                                    <strong id="remaining-ml-text" class="text-mineral font-semibold text-sm">2.100 ml lagi</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontrol Tambah Air Cepat -->
+                <div class="pt-6 border-t border-stone/70">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-muted">Catat Asupan Baru</span>
+                        <button onclick="undoLastIntake()" id="btn-undo" disabled class="text-xs font-medium text-muted hover:text-ink disabled:opacity-35 disabled:pointer-events-none flex items-center gap-1.5 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                            </svg>
+                            Batalkan Terakhir
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="addWater(150, 'Cangkir Kecil')" class="group p-3.5 rounded-2xl bg-paper hover:bg-mineral-light border border-stone hover:border-mineral/40 text-left transition active:scale-98">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-serif font-bold text-base sm:text-lg text-ink group-hover:text-mineral">+150 ml</span>
+                                <span class="text-xs text-muted group-hover:text-mineral">↗</span>
+                            </div>
+                            <span class="text-xs text-muted block">Cangkir Kecil</span>
+                        </button>
+
+                        <button onclick="addWater(250, 'Gelas Standar')" class="group p-3.5 rounded-2xl bg-paper hover:bg-mineral-light border border-stone hover:border-mineral/40 text-left transition active:scale-98">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-serif font-bold text-base sm:text-lg text-ink group-hover:text-mineral">+250 ml</span>
+                                <span class="text-xs text-muted group-hover:text-mineral">↗</span>
+                            </div>
+                            <span class="text-xs text-muted block">1 Gelas Penuh</span>
+                        </button>
+
+                        <button onclick="addWater(500, 'Botol Personal')" class="group p-3.5 rounded-2xl bg-paper hover:bg-mineral-light border border-stone hover:border-mineral/40 text-left transition active:scale-98">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-serif font-bold text-base sm:text-lg text-ink group-hover:text-mineral">+500 ml</span>
+                                <span class="text-xs text-muted group-hover:text-mineral">↗</span>
+                            </div>
+                            <span class="text-xs text-muted block">1 Botol Sedang</span>
+                        </button>
+                    </div>
+
+                    <!-- Input Kustom -->
+                    <form onsubmit="handleCustomWater(event)" class="mt-3 flex gap-2.5">
+                        <div class="relative flex-1">
+                            <input type="number" id="custom-ml-input" min="10" max="2000" placeholder="Volume kustom (contoh: 350)" 
+                                class="w-full pl-4 pr-11 py-2.5 text-sm rounded-2xl bg-paper border border-stone focus:bg-white focus:border-mineral outline-none transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-muted">ml</span>
+                        </div>
+                        <button type="submit" class="bg-ink hover:bg-ink/90 text-white text-sm font-medium px-5 py-2.5 rounded-2xl transition active:scale-98">
+                            Catat
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan (5 Kolom): Pengingat Berkala & Log Riwayat -->
+            <div class="lg:col-span-5 flex flex-col gap-7">
+                
+                <!-- Kartu Pengingat Berkala -->
+                <div class="editorial-card rounded-3xl p-6 sm:p-7">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-widest text-sage">Ritme Berkala</span>
+                            <h3 class="font-serif text-xl font-bold text-ink mt-0.5">Pengingat Minum</h3>
+                        </div>
+
+                        <!-- Toggle Switch -->
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="reminder-toggle" class="sr-only peer" onchange="toggleReminder()">
+                            <div class="w-12 h-6 bg-stone peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sage"></div>
+                        </label>
+                    </div>
+
+                    <div class="bg-paper rounded-2xl p-4 border border-stone/80 flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs text-muted block">Jeda Berikutnya</span>
+                            <div id="timer-display" class="font-serif text-3xl font-bold text-ink tracking-tight mt-0.5">
+                                45:00
+                            </div>
+                        </div>
+                        <span id="timer-status-badge" class="text-xs font-medium px-3 py-1 rounded-full bg-white border border-stone text-muted">
+                            Dijeda
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <select id="interval-select" onchange="changeReminderInterval()" class="flex-1 text-sm font-medium text-ink bg-paper border border-stone rounded-2xl px-3.5 py-2.5 focus:border-mineral outline-none">
+                            <option value="1">Setiap 1 menit (Uji Coba)</option>
+                            <option value="30">Setiap 30 menit</option>
+                            <option value="45" selected>Setiap 45 menit</option>
+                            <option value="60">Setiap 1 jam</option>
+                            <option value="120">Setiap 2 jam</option>
+                        </select>
+                        <button onclick="testWaterChime()" type="button" class="text-xs font-medium text-ink bg-paper hover:bg-mineral-light hover:text-mineral border border-stone px-4 py-2.5 rounded-2xl transition">
+                            Uji Nada
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Riwayat Hari Ini -->
+                <div class="editorial-card rounded-3xl p-6 sm:p-7 flex-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-ink">Catatan Hari Ini</h3>
+                            <p class="text-xs text-muted mt-0.5">Tersimpan otomatis di perangkat Anda</p>
+                        </div>
+                        <button onclick="resetTodayLogs()" id="btn-reset-logs" class="text-xs font-medium text-muted hover:text-rose-600 underline underline-offset-4 transition hidden">
+                            Hapus Semua
+                        </button>
+                    </div>
+
+                    <div id="logs-container" class="flex-1 overflow-y-auto max-h-[250px] pr-1 space-y-2">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- #endregion SECTION 1 -->
+
+        <!-- #region SECTION 2: KALKULATOR BERAT BADAN -->
+        <!-- =========================================================
+             BAGIAN 1B: KALKULATOR TAKARAN MINIMAL BERDASARKAN BERAT BADAN
+             ========================================================= -->
+        <section class="editorial-card rounded-3xl p-6 sm:p-9">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-stone">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-mineral mb-1.5">
+                        <span class="w-2 h-2 rounded-full bg-mineral"></span>
+                        Kalibrasi Fisiologis Personal
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Takaran Minimal & Optimal Berdasarkan Berat Badan</h2>
+                    <p class="text-sm text-muted mt-1 max-w-2xl">
+                        Kebutuhan cairan setiap orang berbeda tergantung massa tubuh dan intensitas gerak. Gunakan kalkulator di bawah untuk menetapkan batas minimal, target ideal, dan ambang maksimal aman bagi ginjal Anda.
+                    </p>
+                </div>
+                <button onclick="applyWeightCalculationToTracker()" class="self-start lg:self-center shrink-0 inline-flex items-center gap-2 bg-mineral hover:bg-mineral-dark text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-2xl shadow-xs transition active:scale-98">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Terapkan ke Pelacak (<span id="btn-apply-target-label">2.100 ml</span>)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 mt-7 items-center">
+                <!-- Kontrol Input Berat Badan & Aktivitas (5 Kolom) -->
+                <div class="lg:col-span-5 bg-paper rounded-3xl p-5 sm:p-6 border border-stone/80 space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="calc-weight-input" class="text-xs font-semibold uppercase tracking-wider text-ink">Berat Badan Anda</label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="calc-weight-input" min="30" max="150" value="60" oninput="updateWeightCalculator(this.value)"
+                                    class="w-20 px-2.5 py-1 text-right font-serif font-bold text-lg text-mineral bg-white border border-stone rounded-xl outline-none focus:border-mineral">
+                                <span class="text-xs font-semibold text-muted">kg</span>
+                            </div>
+                        </div>
+                        <input type="range" id="calc-weight-slider" min="30" max="150" value="60" oninput="updateWeightCalculator(this.value)"
+                            class="w-full h-2 bg-stone rounded-lg appearance-none cursor-pointer accent-mineral">
+                        <div class="flex justify-between text-[10px] text-muted mt-1">
+                            <span>30 kg</span>
+                            <span>60 kg</span>
+                            <span>90 kg</span>
+                            <span>120 kg</span>
+                            <span>150 kg</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Tingkat Aktivitas Harian</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" id="act-btn-0" onclick="setActivityLevel(0)" class="p-2.5 rounded-2xl border text-left transition bg-white border-mineral text-ink shadow-2xs">
+                                <span class="block text-xs font-bold">Ringan</span>
+                                <span class="block text-[10px] text-muted mt-0.5">Kerja meja (+0 ml)</span>
+                            </button>
+                            <button type="button" id="act-btn-350" onclick="setActivityLevel(350)" class="p-2.5 rounded-2xl border text-left transition bg-paper border-stone text-muted hover:text-ink">
+                                <span class="block text-xs font-bold">Sedang</span>
+                                <span class="block text-[10px] text-muted mt-0.5">Banyak gerak (+350)</span>
+                            </button>
+                            <button type="button" id="act-btn-700" onclick="setActivityLevel(700)" class="p-2.5 rounded-2xl border text-left transition bg-paper border-stone text-muted hover:text-ink">
+                                <span class="block text-xs font-bold">Berat</span>
+                                <span class="block text-[10px] text-muted mt-0.5">Olahraga (+700 ml)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Kartu Hasil Kalkulasi: Minimal, Optimal, Batas Aman (7 Kolom) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Kartu 1: Takaran Minimal -->
+                    <div class="p-5 rounded-3xl bg-amberwarm-light/45 border border-amberwarm/25 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amberwarm-light text-amberwarm mb-2">
+                                Batas Bawah
+                            </span>
+                            <h3 class="font-serif text-lg font-bold text-ink">Takaran Minimal</h3>
+                            <p class="font-serif text-3xl font-bold text-amberwarm mt-2"><span id="res-min-ml">1.800</span> <span class="text-sm font-sans font-medium">ml</span></p>
+                            <p class="text-[11px] text-muted mt-1">Rumus: 30 ml × <span class="weight-echo">60</span> kg</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-amberwarm/15 text-xs text-ink/80">
+                            <p class="font-semibold mb-1">≈ <span id="res-min-glasses">7,2</span> gelas (250 ml)</p>
+                            <p class="text-[11px] text-muted leading-snug">Batas minimum agar ginjal dan metabolisme dasar tidak mengalami dehidrasi ringan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2: Target Optimal -->
+                    <div class="p-5 rounded-3xl bg-sage-light/65 border border-sage/30 flex flex-col justify-between relative">
+                        <div>
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sage text-white mb-2">
+                                Direkomendasikan
+                            </span>
+                            <h3 class="font-serif text-lg font-bold text-ink">Target Optimal</h3>
+                            <p class="font-serif text-3xl font-bold text-sage mt-2"><span id="res-opt-ml">2.100</span> <span class="text-sm font-sans font-medium">ml</span></p>
+                            <p class="text-[11px] text-muted mt-1">35 ml × <span class="weight-echo">60</span> kg + <span id="act-echo">0</span> ml</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-sage/20 text-xs text-ink/80">
+                            <p class="font-semibold mb-1">≈ <span id="res-opt-glasses">8,4</span> gelas / <span id="res-opt-bottles">3,5</span> botol</p>
+                            <p class="text-[11px] text-muted leading-snug">Mendukung fokus kognitif puncak, sirkulasi darah lancar, dan elastisitas kulit.</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 3: Batas Maksimal Aman -->
+                    <div class="p-5 rounded-3xl bg-crimsonwarm-light/40 border border-crimsonwarm/20 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-crimsonwarm-light text-crimsonwarm mb-2">
+                                Ambang Waspada
+                            </span>
+                            <h3 class="font-serif text-lg font-bold text-ink">Batas Aman Harian</h3>
+                            <p class="font-serif text-3xl font-bold text-crimsonwarm mt-2"><span id="res-max-ml">3.000</span> <span class="text-sm font-sans font-medium">ml</span></p>
+                            <p class="text-[11px] text-muted mt-1">Batas ginjal: ≤ 850 ml / jam</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-crimsonwarm/15 text-xs text-ink/80">
+                            <p class="font-semibold mb-1">≈ <span id="res-max-glasses">12</span> gelas maksimal</p>
+                            <p class="text-[11px] text-muted leading-snug">Melebihi angka ini secara drastis berisiko mengencerkan natrium darah (hiponatremia).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- #endregion SECTION 2 -->
+
+        <!-- #region SECTION 3: ANATOMI & DAMPAK PADA TUBUH -->
+        <!-- =========================================================
+             BAGIAN 2: MODUL MENDALAM "DAMPAK KEKURANGAN, OPTIMAL & KELEBIHAN AIR"
+             ========================================================= -->
+        <section id="body-effects-section" class="editorial-card rounded-3xl p-6 sm:p-10">
+            
+            <!-- Header Modul Anatomi -->
+            <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-5 pb-7 border-b border-stone">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-2">
+                        <span class="w-2 h-2 rounded-full bg-sage"></span>
+                        Fisiologi & Keseimbangan Cairan
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Dampak Kekurangan, Keseimbangan & Kelebihan Air pada Tubuh</h2>
+                    <p class="text-sm text-muted mt-2 leading-relaxed">
+                        Tubuh manusia bekerja dalam rentang keseimbangan cairan (homeostasis) yang ketat. Jelajahi tiga kondisi hidrasi di bawah ini dan pilih masing-masing organ untuk memahami mekanisme biologis yang terjadi.
+                    </p>
+                </div>
+
+                <!-- 3 Tab Filter Perspektif Status: Kurang, Optimal, Kelebihan -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-paper border border-stone gap-1 self-start xl:self-end shrink-0">
+                    <button id="tab-dehydrated" onclick="switchBodyPerspective('dehydrated')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amberwarm"></span>
+                        1. Kekurangan (Dehidrasi)
+                    </button>
+                    <button id="tab-hydrated" onclick="switchBodyPerspective('hydrated')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-ink shadow-xs border border-stone/60 transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-sage"></span>
+                        2. Hidrasi Optimal
+                    </button>
+                    <button id="tab-overhydrated" onclick="switchBodyPerspective('overhydrated')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-crimsonwarm"></span>
+                        3. Kelebihan (Overhidrasi)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banner Ringkasan Sistemik Kondisi Terpilih -->
+            <div id="perspective-summary-banner" class="mt-6 p-5 rounded-2xl bg-sage-light/60 border border-sage/25 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span id="perspective-badge" class="text-[11px] font-bold uppercase tracking-wider text-sage">Zona Homeostasis Ideal (100% Target Optimal)</span>
+                    <h3 id="perspective-headline" class="font-serif text-lg font-bold text-ink">Keseimbangan Cairan & Elektrolit Terjaga</h3>
+                    <p id="perspective-overview" class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+                        Volume plasma darah berada pada tingkat ideal, tekanan osmotik sel stabil, dan ginjal menyaring limbah metabolik dengan efisien tanpa kehilangan elektrolit penting.
+                    </p>
+                </div>
+                <div class="shrink-0 bg-white/90 px-4 py-3 rounded-2xl border border-stone text-xs space-y-1 min-w-[210px]">
+                    <span class="text-muted block">Tanda Klinis Utama:</span>
+                    <strong id="perspective-clinical-sign" class="text-sage block font-semibold">Urine kuning pucat jernih, fokus stabil</strong>
+                </div>
+            </div>
+
+            <!-- Konten Utama Modul: Diagram Anatomi (Kiri) + Kartu & Detail Organ (Kanan) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
+                
+                <!-- Kolom Diagram Anatomi Garis Editorial (5 Kolom) -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-paper rounded-3xl p-6 border border-stone/80 relative">
+                    <div class="w-full flex items-center justify-between text-xs text-muted mb-2 px-1">
+                        <span>Peta Respons Organ</span>
+                        <span id="body-overall-sync" class="font-semibold text-mineral">Asupan Anda: 0 ml</span>
+                    </div>
+
+                    <!-- SVG Anatomi Manusia Garis Bersih (Editorial Line Art) -->
+                    <svg viewBox="0 0 320 470" class="w-full max-w-[270px] h-auto select-none" aria-label="Diagram Anatomi Tubuh Manusia">
+                        <defs>
+                            <linearGradient id="bodyWaterFill" x1="0" y1="1" x2="0" y2="0">
+                                <stop id="svg-fill-stop-1" offset="0%" stop-color="#0E6BA8" stop-opacity="0.18"/>
+                                <stop id="svg-fill-stop-2" offset="0%" stop-color="#0E6BA8" stop-opacity="0.02"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Siluet Tubuh Manusia Minimalis & Proporsional -->
+                        <path d="M160 28 
+                                 C179 28, 193 43, 193 64 
+                                 C193 81, 183 94, 173 99 
+                                 L175 114 
+                                 C205 120, 232 135, 242 165 
+                                 L262 248 
+                                 C265 260, 254 267, 246 257 
+                                 L224 185 
+                                 L216 255 
+                                 L226 425 
+                                 C227 438, 211 441, 208 428 
+                                 L182 292 
+                                 L160 292 
+                                 L138 292 
+                                 L112 428 
+                                 C109 441, 93 438, 94 425 
+                                 L104 255 
+                                 L96 185 
+                                 L74 257 
+                                 C66 267, 55 260, 58 248 
+                                 L78 165 
+                                 C88 135, 115 120, 145 114 
+                                 L147 99 
+                                 C137 94, 127 81, 127 64 
+                                 C127 43, 141 28, 160 28 Z" 
+                              fill="url(#bodyWaterFill)" 
+                              stroke="#B8B6AE" 
+                              stroke-width="2" 
+                              stroke-linejoin="round"/>
+
+                        <!-- Garis Panduan Anatomi Halus -->
+                        <line x1="160" y1="42" x2="160" y2="275" stroke="#DCDAD2" stroke-width="1" stroke-dasharray="3 4"/>
+                        <path d="M132 145 Q160 156 188 145" fill="none" stroke="#DCDAD2" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M128 168 Q160 180 192 168" fill="none" stroke="#DCDAD2" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M134 192 Q160 202 186 192" fill="none" stroke="#DCDAD2" stroke-width="1.2" stroke-linecap="round"/>
+
+                        <!-- Garis Penghubung Label ke Titik Organ -->
+                        <g stroke="#C7C5BD" stroke-width="1" stroke-dasharray="2 2">
+                            <line x1="160" y1="54" x2="232" y2="44"/>
+                            <line x1="172" y1="154" x2="245" y2="140"/>
+                            <line x1="138" y1="212" x2="65" y2="205"/>
+                            <line x1="165" y1="238" x2="245" y2="238"/>
+                            <line x1="82" y1="175" x2="36" y2="155"/>
+                            <line x1="122" y1="345" x2="55" y2="345"/>
+                        </g>
+
+                        <!-- Label Teks Singkat pada Diagram -->
+                        <g font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#5C6366">
+                            <text x="236" y="47">Otak</text>
+                            <text x="249" y="143">Jantung</text>
+                            <text x="26" y="208">Ginjal</text>
+                            <text x="249" y="241">Pencernaan</text>
+                            <text x="10" y="152">Kulit</text>
+                            <text x="16" y="348">Sendi</text>
+                        </g>
+
+                        <!-- TITIK-TITIK HOTSPOT INTERAKTIF -->
+                        <g id="hotspot-brain" class="hotspot-dot" onclick="selectOrgan('brain')">
+                            <circle cx="160" cy="54" r="13" fill="#0E6BA8" class="hotspot-pulse"/>
+                            <circle cx="160" cy="54" r="7" fill="#0E6BA8" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </g>
+                        <g id="hotspot-heart" class="hotspot-dot" onclick="selectOrgan('heart')">
+                            <circle cx="172" cy="154" r="13" fill="#0E6BA8" class="hotspot-pulse"/>
+                            <circle cx="172" cy="154" r="7" fill="#0E6BA8" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </g>
+                        <g id="hotspot-kidney" class="hotspot-dot" onclick="selectOrgan('kidney')">
+                            <circle cx="138" cy="212" r="13" fill="#0E6BA8" class="hotspot-pulse"/>
+                            <circle cx="138" cy="212" r="7" fill="#0E6BA8" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </g>
+                        <g id="hotspot-digestion" class="hotspot-dot" onclick="selectOrgan('digestion')">
+                            <circle cx="165" cy="238" r="13" fill="#0E6BA8" class="hotspot-pulse"/>
+                            <circle cx="165" cy="238" r="7" fill="#0E6BA8" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </g>
+                        <g id="hotspot-skin" class="hotspot-dot" onclick="selectOrgan('skin')">
+                            <circle cx="82" cy="175" r="13" fill="#0E6BA8" class="hotspot-pulse"/>
+                            <circle cx="82" cy="175" r="7" fill="#0E6BA8" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </g>
+                        <g id="hotspot-joints" class="hotspot-dot" onclick="selectOrgan('joints')">
+                            <circle cx="122" cy="345" r="13" fill="#0E6BA8" class="hotspot-pulse"/>
+                            <circle cx="122" cy="345" r="7" fill="#0E6BA8" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </g>
+                    </svg>
+
+                    <!-- Aturan Kecepatan Ginjal -->
+                    <div class="w-full mt-3 p-3 rounded-2xl bg-white border border-stone text-[11px] text-muted leading-relaxed">
+                        <strong class="text-ink block mb-0.5">Kapasitas Filtrasi Ginjal:</strong>
+                        Ginjal sehat memproses sekitar <strong>800–1.000 ml air per jam</strong>. Hindari menenggak lebih dari 750 ml sekaligus dalam waktu singkat.
+                    </div>
+                </div>
+
+                <!-- Kolom Panel Penjelasan & Grid 6 Organ (7 Kolom) -->
+                <div class="lg:col-span-7 flex flex-col gap-5">
+                    
+                    <!-- Kartu Fokus Detail Organ Terpilih -->
+                    <div id="organ-detail-panel" class="rounded-3xl p-6 sm:p-7 bg-mineral-light/55 border border-mineral/20 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-3">
+                                <div id="detail-organ-icon" class="w-11 h-11 rounded-2xl bg-white text-mineral border border-mineral/20 flex items-center justify-center shadow-2xs">
+                                    <!-- Ikon SVG diisi JS -->
+                                </div>
+                                <div>
+                                    <span id="detail-organ-subtitle" class="text-[11px] font-semibold uppercase tracking-wider text-mineral">Sistem Saraf Pusat</span>
+                                    <h3 id="detail-organ-title" class="font-serif text-xl sm:text-2xl font-bold text-ink">Otak & Kejernihan Fokus</h3>
+                                </div>
+                            </div>
+
+                            <!-- Badge Status Real-Time Organ Berdasarkan Asupan Air Hari Ini -->
+                            <span id="detail-organ-live-status" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-ink border border-stone">
+                                Status: Menunggu Asupan
+                            </span>
+                        </div>
+
+                        <!-- Mekanisme & Dampak Biologis -->
+                        <p id="detail-organ-description" class="text-sm text-ink/90 leading-relaxed mt-3">
+                            Sekitar 75% jaringan otak terdiri dari air.
+                        </p>
+
+                        <!-- Kotak Gejala / Tanda Klinis Spesifik Organ -->
+                        <div class="mt-4 p-3.5 rounded-2xl bg-white/80 border border-stone/80">
+                            <span id="detail-symptom-label" class="text-[11px] font-bold uppercase tracking-wider text-muted block mb-1">Dampak Fisik & Gejala yang Muncul:</span>
+                            <p id="detail-organ-symptoms" class="text-xs font-medium text-ink leading-relaxed">
+                                Konsentrasi stabil, daya ingat tajam, dan bebas sakit kepala tegang.
+                            </p>
+                        </div>
+
+                        <!-- Indikator Ambang Hidrasi Organ -->
+                        <div class="mt-4 pt-3.5 border-t border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                            <span class="text-muted">Ambang optimal organ: <strong id="detail-organ-threshold" class="text-ink">20% dari target harian</strong></span>
+                            <span id="detail-organ-action-hint" class="font-semibold text-sage">✓ Sudah terpenuhi hari ini</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid 6 Kartu Pilihan Organ -->
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-muted block mb-3">Pilih Sistem Organ untuk Inspeksi Mendalam</span>
+                        <div id="organs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <!-- Kartu organ di-render secara dinamis oleh JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Panduan Skala Indikator Warna Urine (Referensi Klinis Mandiri) -->
+            <div class="mt-10 pt-8 border-t border-stone">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-ink">Panduan Cepat: Indikator Warna Urine</h3>
+                        <p class="text-xs text-muted">Cara paling akurat memantau apakah tubuh Anda kekurangan, cukup, atau kelebihan cairan secara alami.</p>
+                    </div>
+                    <span class="text-[11px] font-medium text-muted bg-paper px-3 py-1 rounded-full border border-stone self-start">Skala Observasi Mandiri</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Skala 1: Bening Kristal Terus-Menerus -->
+                    <div class="p-4 rounded-2xl bg-paper border border-stone flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300 shrink-0 mt-0.5 shadow-inner"></span>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-crimsonwarm">Kelebihan Cairan</span>
+                            <h4 class="text-xs font-bold text-ink mt-0.5">Bening Seperti Air Keran</h4>
+                            <p class="text-[11px] text-muted mt-1 leading-snug">Jika terjadi terus-menerus disertai buang air tiap &lt;1 jam, kurangi laju minum agar elektrolit tidak terbuang.</p>
+                        </div>
+                    </div>
+
+                    <!-- Skala 2: Kuning Pucat / Jerami Muda -->
+                    <div class="p-4 rounded-2xl bg-sage-light/40 border border-sage/30 flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-full bg-[#FEF9C3] border-2 border-[#EAB308]/50 shrink-0 mt-0.5 shadow-inner"></span>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sage">Hidrasi Optimal</span>
+                            <h4 class="text-xs font-bold text-ink mt-0.5">Kuning Pucat Jernih</h4>
+                            <p class="text-[11px] text-muted mt-1 leading-snug">Tanda keseimbangan air dan natrium tubuh Anda berada pada kondisi paling ideal.</p>
+                        </div>
+                    </div>
+
+                    <!-- Skala 3: Kuning Pekat / Madu -->
+                    <div class="p-4 rounded-2xl bg-amberwarm-light/40 border border-amberwarm/25 flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-full bg-[#F59E0B] border-2 border-[#B45309]/50 shrink-0 mt-0.5 shadow-inner"></span>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amberwarm">Dehidrasi Ringan</span>
+                            <h4 class="text-xs font-bold text-ink mt-0.5">Kuning Tua / Madu</h4>
+                            <p class="text-[11px] text-muted mt-1 leading-snug">Ginjal sedang menahan air melalui hormon ADH. Segera minum 250–350 ml air secara perlahan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Skala 4: Kuning Kecokelatan -->
+                    <div class="p-4 rounded-2xl bg-crimsonwarm-light/40 border border-crimsonwarm/25 flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-full bg-[#92400E] border-2 border-[#78350F] shrink-0 mt-0.5 shadow-inner"></span>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-crimsonwarm">Dehidrasi Sedang–Berat</span>
+                            <h4 class="text-xs font-bold text-ink mt-0.5">Kuning Gelap / Teh Pekat</h4>
+                            <p class="text-[11px] text-muted mt-1 leading-snug">Tubuh kekurangan cairan signifikan. Minum air bertahap dan pertimbangkan tambahan elektrolit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- #endregion SECTION 3 -->
+
+    </main>
+
+    <!-- Footer Editorial -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-8 py-8 border-t border-stone/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+        <p><strong class="text-ink font-serif">AquaBalance</strong> — Pendamping Kebiasaan Sehat Harian.</p>
+        <p>Informasi fisiologis bersifat edukatif untuk mendukung gaya hidup sehat.</p>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: LOGIKA PELACAK, AUDIO API & ANATOMI INTERAKTIF
+         ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. DATA FISIOLOGI 6 ORGAN TUBUH (KEKURANGAN, OPTIMAL, KELEBIHAN)
+        // ---------------------------------------------------------
+        const ORGANS_DATA = {
+            brain: {
+                id: 'brain',
+                shortName: 'Otak & Saraf',
+                subtitle: 'Sistem Saraf Pusat',
+                title: 'Otak & Keseimbangan Tekanan Sel Saraf',
+                thresholdPct: 20,
+                dehydratedDesc: 'Kekurangan cairan 1–2% saja menurunkan volume plasma darah menuju otak. Kelenjar hipofisis melepaskan hormon antidiuretik (ADH) dan memicu penyusutan ringan jaringan otak yang menarik selaput pelindung otak.',
+                dehydratedSymptoms: 'Kabut otak (brain fog), sulit fokus, mudah marah, rasa kantuk berlebih, dan sakit kepala berdenyut.',
+                hydratedDesc: 'Sekitar 75% jaringan otak terdiri dari air. Keseimbangan cairan menjaga konduksi sinyal listrik antar neuron berjalan cepat, menstabilkan suasana hati, dan mempertahankan memori kerja.',
+                hydratedSymptoms: 'Kejernihan kognitif puncak, fokus stabil, respons cepat, dan bebas sakit kepala akibat dehidrasi.',
+                overhydratedDesc: 'Minum air berlebihan dalam waktu singkat mengencerkan kadar natrium darah (hiponatremia). Akibat perbedaan tekanan osmotik, air masuk ke dalam sel-sel otak dan menyebabkan pembengkakan sel ringan (edema serebral).',
+                overhydratedSymptoms: 'Pusing berputar, kepala terasa penuh/berat, mual, kebingungan ringan, hingga penurunan kewaspadaan.',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"/></svg>`
+            },
+            heart: {
+                id: 'heart',
+                shortName: 'Jantung & Darah',
+                subtitle: 'Sistem Kardiovaskular',
+                title: 'Jantung & Kekentalan Plasma Darah',
+                thresholdPct: 40,
+                dehydratedDesc: 'Saat tubuh kekurangan air, volume darah berkurang dan viskositas (kekentalan) darah meningkat. Jantung harus memompa lebih cepat untuk mengompensasi penurunan tekanan darah agar suplai oksigen ke organ tidak terputus.',
+                dehydratedSymptoms: 'Detak jantung terasa lebih cepat (palpitasi ringan), mudah lelah saat naik tangga, dan pusing saat berdiri mendadak.',
+                hydratedDesc: 'Air mempertahankan volume plasma darah yang ideal sehingga darah mengalir lancar dengan hambatan minimal di pembuluh darah. Distribusi oksigen dan glukosa ke jaringan berjalan efisien.',
+                hydratedSymptoms: 'Denyut nadi istirahat tenang, tekanan darah stabil, dan stamina harian terjaga konsisten.',
+                overhydratedDesc: 'Kelebihan cairan berlebih meningkatkan total volume cairan intravaskular secara mendadak. Jantung bekerja memompa volume cairan ekstra sementara konsentrasi elektrolit penting (natrium & kalium) menurun.',
+                overhydratedSymptoms: 'Rasa penuh di dada atau perut bagian atas, pembengkakan ringan pada jari/pergelangan kaki, dan lemas elektrolit.',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+            },
+            kidney: {
+                id: 'kidney',
+                shortName: 'Ginjal & Elektrolit',
+                subtitle: 'Sistem Ekskresi & Filtrasi',
+                title: 'Ginjal & Batas Laju Penyaringan',
+                thresholdPct: 60,
+                dehydratedDesc: 'Ginjal merespons kekurangan cairan dengan memekatkan urine untuk menghemat air. Konsentrasi mineral kalsium, oksalat, dan asam urat yang tinggi mempermudah terbentuknya kristal di saluran kemih.',
+                dehydratedSymptoms: 'Urine berwarna kuning gelap berbau tajam, frekuensi buang air kecil jarang (&lt;4 kali/hari), dan risiko batu ginjal.',
+                hydratedDesc: 'Aliran cairan yang cukup membantu nefron ginjal membilas urea, kreatinin, dan kelebihan garam keluar dari tubuh dengan mulus tanpa membebani tubulus ginjal.',
+                hydratedSymptoms: 'Urine berwarna kuning jerami pucat, buang air kecil teratur setiap 3–4 jam, dan keseimbangan elektrolit terjaga.',
+                overhydratedDesc: 'Ginjal manusia memiliki batas maksimal ekskresi sekitar 800–1.000 ml per jam. Jika Anda minum melampaui kapasitas ini, ginjal tidak mampu membuang air cukup cepat sehingga kadar natrium darah anjlok (hiponatremia).',
+                overhydratedSymptoms: 'Buang air kecil sangat sering (tiap 30–45 menit) dengan warna bening kristal terus-menerus dan terganggunya tidur malam (nokturia).',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.5 0-8 3.5-8 8 0 3.5 2.2 6.5 5.3 7.6.7.2 1.4-.3 1.4-1v-3.1c0-.8-.5-1.5-1.2-1.8-.9-.4-1.5-1.3-1.5-2.4 0-1.5 1.2-2.7 2.7-2.7h2.6c1.5 0 2.7 1.2 2.7 2.7 0 1.1-.6 2-1.5 2.4-.7.3-1.2 1-1.2 1.8v3.1c0 .7.7 1.2 1.4 1C17.8 17.5 20 14.5 20 11c0-4.5-3.5-8-8-8z"/></svg>`
+            },
+            digestion: {
+                id: 'digestion',
+                shortName: 'Pencernaan',
+                subtitle: 'Saluran Cerna & Metabolisme',
+                title: 'Pencernaan & Penyerapan Nutrisi',
+                thresholdPct: 50,
+                dehydratedDesc: 'Ketika tubuh kekurangan air, usus besar menarik kembali cairan sebanyak mungkin dari sisa makanan. Akibatnya feses menjadi keras, kering, dan sulit terdorong oleh gerakan peristaltik usus.',
+                dehydratedSymptoms: 'Sembelit (konstipasi), perut terasa begah, mulut kering, dan melambatnya laju metabolisme energi.',
+                hydratedDesc: 'Air melarutkan vitamin larut air (B & C) serta mineral agar mudah diserap vili usus, sekaligus menjaga lapisan mukosa lambung dan melunakkan serat makanan.',
+                hydratedSymptoms: 'Buang air besar lancar dan teratur, penyerapan nutrisi optimal, dan pencernaan terasa ringan.',
+                overhydratedDesc: 'Menenggak terlalu banyak air sekaligus memenuhi kapasitas lambung secara mendadak dan mengencerkan cairan pencernaan sementara, memicu refleks mual dari saluran cerna bagian atas.',
+                overhydratedSymptoms: 'Perut kembung berbunyi (sloshing), rasa mual ingin muntah, dan hilangnya nafsu makan sementara.',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg>`
+            },
+            skin: {
+                id: 'skin',
+                shortName: 'Kulit & Suhu',
+                subtitle: 'Termoregulasi & Epidermis',
+                title: 'Elastisitas Kulit & Pengaturan Suhu',
+                thresholdPct: 75,
+                dehydratedDesc: 'Tubuh memprioritaskan cairan untuk organ vital dan mengurangi aliran darah perifer ke kulit. Produksi keringat menurun sehingga tubuh kesulitan melepaskan panas berlebih.',
+                dehydratedSymptoms: 'Bibir pecah-pecah, kulit terasa kering dan kusam, turgor kulit lambat kembali saat dicubit, serta tubuh mudah gerah.',
+                hydratedDesc: 'Hidrasi seluler mempertahankan kelembapan lapisan dermis, mendukung pergantian sel kulit sehat, dan memungkinkan kelenjar keringat mendinginkan suhu tubuh secara efektif.',
+                hydratedSymptoms: 'Kulit terasa kenyal dan lembap alami, bibir sehat, serta suhu tubuh stabil di berbagai kondisi cuaca.',
+                overhydratedDesc: 'Kelebihan air yang menurunkan kadar natrium ekstraseluler mendorong perpindahan air masuk ke dalam sel jaringan lunak secara osmosis, menimbulkan retensi cairan ringan.',
+                overhydratedSymptoms: 'Wajah atau kelopak mata tampak sedikit sembab dan tangan terasa agak bengkak saat bangun tidur.',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>`
+            },
+            joints: {
+                id: 'joints',
+                shortName: 'Otot & Sendi',
+                subtitle: 'Sistem Muskuloskeletal',
+                title: 'Pelumas Sendi & Keseimbangan Otot',
+                thresholdPct: 85,
+                dehydratedDesc: 'Sekitar 75–80% jaringan otot dan tulang rawan sendi tersusun atas air. Kekurangan cairan mengganggu pertukaran ion natrium-kalium di membran serabut otot dan mengurangi cairan sinovial sendi.',
+                dehydratedSymptoms: 'Kram otot mendadak (terutama di betis), persendian terasa kaku, dan penurunan kekuatan fisik hingga 10–15%.',
+                hydratedDesc: 'Cairan sinovial melumasi pertemuan antar tulang rawan untuk meredam benturan, sementara aliran darah lancar mengangkut asam laktat keluar dari otot pasca beraktivitas.',
+                hydratedSymptoms: 'Gerak sendi lentur tanpa bunyi kaku, daya tahan otot tinggi, dan pemulihan fisik lebih cepat.',
+                overhydratedDesc: 'Overhidrasi tanpa asupan elektrolit (seperti saat minum air putih bergalon-galon setelah olahraga berat) menurunkan natrium dan kalium yang dibutuhkan otot untuk berkontraksi dan relaksasi normal.',
+                overhydratedSymptoms: 'Otot terasa lemah, kedutan otot ringan (fasikulasi), dan rasa lelah fisik meskipun tidak beraktivitas berat.',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+            }
+        };
+
+        // Data ringkasan banner per perspektif
+        const PERSPECTIVE_META = {
+            dehydrated: {
+                badge: 'Zona Kurang Cairan (< 80% Takaran Minimal)',
+                headline: 'Respons Konservasi Air & Peningkatan Kekentalan Darah',
+                overview: 'Tubuh mengaktifkan hormon antidiuretik (ADH) untuk menahan pengeluaran air di ginjal. Darah menjadi sedikit lebih kental, aliran oksigen ke otak melambat, dan fungsi pendinginan tubuh menurun.',
+                clinicalSign: 'Rasa haus, mulut kering, urine kuning tua, fokus menurun',
+                bannerClass: 'mt-6 p-5 rounded-2xl bg-amberwarm-light/55 border border-amberwarm/30 flex flex-col md:flex-row md:items-center justify-between gap-4',
+                badgeClass: 'text-[11px] font-bold uppercase tracking-wider text-amberwarm',
+                signClass: 'text-amberwarm block font-semibold'
+            },
+            hydrated: {
+                badge: 'Zona Homeostasis Ideal (Minimal – Optimal)',
+                headline: 'Keseimbangan Cairan & Elektrolit Terjaga',
+                overview: 'Volume plasma darah berada pada tingkat ideal, tekanan osmotik sel stabil, dan ginjal menyaring limbah metabolik dengan efisien tanpa kehilangan elektrolit penting.',
+                clinicalSign: 'Urine kuning pucat jernih, fokus stabil, energi terjaga',
+                bannerClass: 'mt-6 p-5 rounded-2xl bg-sage-light/60 border border-sage/25 flex flex-col md:flex-row md:items-center justify-between gap-4',
+                badgeClass: 'text-[11px] font-bold uppercase tracking-wider text-sage',
+                signClass: 'text-sage block font-semibold'
+            },
+            overhydrated: {
+                badge: 'Zona Waspada Kelebihan (> Batas Aman / > 900 ml per Jam)',
+                headline: 'Pengenceran Natrium Darah (Risiko Hiponatremia)',
+                overview: 'Ketika asupan air melampaui kemampuan filtrasi ginjal (~0,8–1 liter/jam), kadar natrium dalam darah menjadi terlalu encer. Air berpindah ke dalam sel melalui osmosis dan menyebabkan sel membengkak.',
+                clinicalSign: 'Urine bening seperti air terus-menerus, kembung, mual, pusing',
+                bannerClass: 'mt-6 p-5 rounded-2xl bg-crimsonwarm-light/50 border border-crimsonwarm/25 flex flex-col md:flex-row md:items-center justify-between gap-4',
+                badgeClass: 'text-[11px] font-bold uppercase tracking-wider text-crimsonwarm',
+                signClass: 'text-crimsonwarm block font-semibold'
+            }
+        };
+
+        // ---------------------------------------------------------
+        // 2. STATE APLIKASI & PENYIMPANAN LOKAL
+        // ---------------------------------------------------------
+        const STORAGE_KEY = 'hydropulse_editorial_v3';
+
+        let appState = {
+            date: new Date().toDateString(),
+            weightKg: 60,
+            activityBonus: 0,
+            dailyTarget: 2100, // Default 35ml * 60kg
+            logs: [],
+            reminderActive: false,
+            reminderMinutes: 45
+        };
+
+        let selectedOrganId = 'brain';
+        let bodyPerspective = 'hydrated'; // 'dehydrated' | 'hydrated' | 'overhydrated'
+        let timerInterval = null;
+        let secondsRemaining = 45 * 60;
+        let userManuallySwitchedTab = false;
+        let introAutoTimeout = null;
+
+        // ---------------------------------------------------------
+        // 3. INISIALISASI & KONTROL PEMBUKA SINEMATIK
+        // ---------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateDateDisplay();
+            syncCalculatorInputsFromState();
+            renderAll();
+            startIntroSequence();
+        });
+
+        // ---------------------------------------------------------
+        // 3b. ANIMASI SPLASH: TETES AIR DENGAN 4 TRANSFORMASI GEOMETRI
+        //     geser → cermin → putar → perbesar → logo (tanpa teks)
+        // ---------------------------------------------------------
+        const GEO_T = {
+            fall: [0, 1.2],
+            s1: [1.9, 4.1],     // translasi
+            s2: [4.7, 6.9],     // refleksi
+            s3: [7.5, 10.1],    // rotasi
+            s4: [10.7, 12.9],   // dilatasi
+            fin: [13.5, 15.5]   // finale
+        };
+        const GEO_TOTAL_MS = 16600;
+        const GEO_TRAIL = 7;
+        const GEO_ANT = .25, GEO_FALL = .6;   // antisipasi & durasi jatuh saat keluar
+        let geoExitT0 = null, geoFall = 240, geoCurT = 0;
+        const GEO_BASE = 1.6;   // ukuran dasar tetes
+        const GEO_ACCENT = ['#1E88C7', '#3FA97C', '#F59E0B', '#14B8B8'];
+        let geoRaf = null, geoStopTimer = null, geoLastIdx = -99, geoReady = false;
+        const geoEls = {};
+
+        function geoInit() {
+            if (geoReady) return;
+            ['drop', 'impact', 'fin', 'glow', 'trail', 'pulse', 'bubbles'].forEach(k => geoEls[k] = document.getElementById('geo-' + k));
+            geoEls.rips = [...document.querySelectorAll('.geo-rip')];
+            geoEls.dots = [...document.querySelectorAll('.geo-dot')];
+            geoEls.auras = [...document.querySelectorAll('.geo-aura')];
+            geoEls.trails = [];
+            for (let i = 0; i < GEO_TRAIL; i++) {
+                const c = geoEls.drop.cloneNode(true);
+                c.removeAttribute('id');
+                c.style.opacity = 0;
+                geoEls.trail.appendChild(c);
+                geoEls.trails.push(c);
+            }
+            // Gelembung ambient (posisi tetap, bergerak oleh waktu)
+            const NS = 'http://www.w3.org/2000/svg';
+            geoEls.bub = [];
+            for (let i = 0; i < 18; i++) {
+                const r = 2 + ((i * 37) % 60) / 10;
+                const c = document.createElementNS(NS, 'circle');
+                c.setAttribute('r', r);
+                c.setAttribute('fill', i % 3 === 0 ? '#FFFFFF' : '#2799CF');
+                geoEls.bubbles.appendChild(c);
+                geoEls.bub.push({
+                    el: c,
+                    x: -225 + ((i * 97) % 450),
+                    speed: 9 + ((i * 53) % 17),
+                    phase: (i * 131) % 420,
+                    sway: 4 + (i % 5) * 2,
+                    alpha: i % 3 === 0 ? .55 : .16
+                });
+            }
+            geoReady = true;
+        }
+
+        // Posisi & bentuk tetes pada waktu t (detik). x,y ke atas, satuan piksel.
+        function geoState(tIn) {
+            const T = GEO_T;
+            let t = tIn;
+            if (geoExitT0 !== null && tIn > geoExitT0) t = geoExitT0;   // bekukan gerak dasar saat keluar
+            const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+            const P = r => clamp((t - r[0]) / (r[1] - r[0]));
+            const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+            const e1 = eio(P(T.s1)), e2 = eio(P(T.s2)), e3 = eio(P(T.s3)), e4 = eio(P(T.s4)), e5 = eio(P(T.fin));
+            const th = Math.PI * e3;
+            let X = -170, Y = -50, rot = 0, sx = 1, s = 1, qx = 1, qy = 1;
+
+            if (t < T.s1[0]) {                       // jatuh & memantul
+                const f = P(T.fall);
+                Y = 270 - 320 * f * f;
+                const q = clamp((t - T.fall[1]) / .5), sq = Math.sin(Math.PI * q) * .22;
+                qx = 1 + sq; qy = 1 - sq;
+            } else if (t < T.s2[0]) {                // 1. geser
+                X = -170 + 100 * e1; Y = -50 + 80 * e1;
+            } else if (t < T.s3[0]) {                // 2. cermin
+                const c = Math.cos(Math.PI * e2);
+                X = -70 * c; Y = 30; sx = c;
+            } else if (t < T.s4[0]) {                // 3. putar mengelilingi pusat
+                X = 70 * Math.cos(th) - 30 * Math.sin(th);
+                Y = 70 * Math.sin(th) + 30 * Math.cos(th);
+                sx = -1; rot = 180 * e3;
+            } else if (t < T.fin[0]) {               // 4. membesar menjauhi pusat
+                const k = 1 + e4;
+                X = -70 * k; Y = -30 * k; s = k; sx = -1; rot = 180;
+            } else {                                 // finale: kembali ke tengah
+                X = -140 * (1 - e5); Y = -60 * (1 - e5);
+                rot = 180 + 180 * e5; sx = -1 + 2 * e5; s = 2 - .5 * e5;
+                if (t > T.fin[1]) Y += 5 * Math.sin((t - T.fin[1]) * 2.6);
+            }
+            let hide = false;
+            if (geoExitT0 !== null && tIn > geoExitT0) {
+                const te = tIn - geoExitT0;
+                if (te < GEO_ANT) {                  // antisipasi: naik sedikit & menggembung
+                    const k = Math.sin(Math.PI * te / GEO_ANT);
+                    Y += 16 * k; qx *= 1 + .12 * k; qy *= 1 - .12 * k;
+                } else {                             // jatuh dipercepat, memanjang
+                    const f = Math.min(1, (te - GEO_ANT) / GEO_FALL);
+                    Y -= geoFall * f * f;
+                    qy *= 1 + .9 * f; qx *= 1 - .25 * f;
+                    if (te >= GEO_ANT + GEO_FALL) hide = true;
+                }
+            }
+            return { X, Y, rot, sx, s, qx, qy, hide };
+        }
+
+        function geoApply(el, st) {
+            const s = st.s * GEO_BASE;
+            el.setAttribute('transform',
+                `translate(${(st.X * 1).toFixed(2)} ${(-st.Y).toFixed(2)}) rotate(${(-st.rot).toFixed(2)}) scale(${(st.sx * s * st.qx).toFixed(3)} ${(s * st.qy).toFixed(3)})`);
+        }
+
+        function geoFrame(t) {
+            geoInit();
+            const E = geoEls, T = GEO_T;
+            geoCurT = t;
+            const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+            // Cahaya latar bergantian warna
+            const win = [[1.5, 5.5], [4.3, 8.3], [7.1, 11.5], [10.3, 14.3]];
+            E.auras.forEach((c, i) => {
+                const [a, b] = win[i];
+                c.style.opacity = clamp(Math.min((t - a) / .9, (b - t) / .9)).toFixed(3);
+            });
+
+            // Gelembung melayang
+            const fadeIn = clamp(t / 1.2);
+            E.bub.forEach(b => {
+                const y = 200 - ((b.phase + t * b.speed) % 420);
+                const x = b.x + b.sway * Math.sin(t * .8 + b.phase);
+                b.el.setAttribute('cx', x.toFixed(1));
+                b.el.setAttribute('cy', y.toFixed(1));
+                b.el.setAttribute('fill-opacity', (b.alpha * fadeIn).toFixed(3));
+            });
+
+            // Tetes utama
+            const stMain = geoState(t);
+            geoApply(E.drop, stMain);
+            E.drop.style.opacity = stMain.hide ? 0 : clamp(t / .15);
+
+            // Jejak bayangan lembut
+            E.trails.forEach((g, i) => {
+                const tt = t - .08 * (i + 1);
+                if (tt < .15 || stMain.hide) { g.style.opacity = 0; return; }
+                geoApply(g, geoState(tt));
+                g.style.opacity = (.36 * (1 - i / GEO_TRAIL)).toFixed(3);
+            });
+
+            // Denyut warna di awal tiap transformasi
+            const starts = [T.s1[0], T.s2[0], T.s3[0], T.s4[0]];
+            let pi = -1;
+            starts.forEach((s0, i) => { if (t >= s0) pi = i; });
+            let pulseOn = false;
+            if (pi >= 0) {
+                const q = (t - starts[pi]) / 1.0;
+                if (q < 1) {
+                    const st = geoState(starts[pi]);
+                    E.pulse.setAttribute('cx', st.X.toFixed(1));
+                    E.pulse.setAttribute('cy', (-st.Y).toFixed(1));
+                    E.pulse.setAttribute('r', (30 + 130 * q).toFixed(1));
+                    E.pulse.setAttribute('fill', GEO_ACCENT[pi]);
+                    E.pulse.style.opacity = ((1 - q) * (1 - q) * .35).toFixed(3);
+                    pulseOn = true;
+                }
+            }
+            if (!pulseOn) E.pulse.style.opacity = 0;
+
+            // Riak saat jatuh
+            const qi = clamp((t - T.fall[1] + .05) / .9);
+            E.impact.setAttribute('rx', (10 + 60 * qi).toFixed(1));
+            E.impact.setAttribute('ry', ((10 + 60 * qi) * .26).toFixed(1));
+            E.impact.style.opacity = t > T.fall[1] - .05 ? ((1 - qi) * .3).toFixed(3) : 0;
+
+            // Finale: cahaya & gelombang
+            E.fin.style.opacity = clamp((t - (T.fin[0] + .4)) / .8);
+            E.glow.setAttribute('opacity', (.85 + .15 * Math.sin(t * 3)).toFixed(3));
+            E.rips.forEach((c, i) => {
+                const q = (t * .45 + i / 3) % 1;
+                c.setAttribute('r', (44 + 150 * q).toFixed(1));
+                c.setAttribute('fill-opacity', ((1 - q) * .15).toFixed(3));
+            });
+
+            // Indikator tahap (4 titik)
+            const idx = t < T.s1[0] - .2 ? -1 : t < T.s2[0] - .2 ? 0 : t < T.s3[0] - .2 ? 1 : t < T.s4[0] - .2 ? 2 : t < T.fin[0] - .2 ? 3 : 4;
+            if (idx !== geoLastIdx) {
+                geoLastIdx = idx;
+                E.dots.forEach((d, i) => d.dataset.state = idx > i ? 'done' : (idx === i ? 'active' : 'pending'));
+            }
+        }
+
+        function geoStart() {
+            geoInit();
+            clearTimeout(geoStopTimer);
+            if (geoRaf) cancelAnimationFrame(geoRaf);
+            geoLastIdx = -99;
+            const t0 = performance.now();
+            const loop = now => {
+                geoFrame((now - t0) / 1000);
+                geoRaf = requestAnimationFrame(loop);
+            };
+            geoRaf = requestAnimationFrame(loop);
+        }
+
+        function geoStop() {
+            if (geoRaf) { cancelAnimationFrame(geoRaf); geoRaf = null; }
+        }
+
+        // ---------------------------------------------------------
+        // 3c. TRANSISI MASUK: TETES JATUH → PERCIKAN → RIAK AIR MENYAPU → WEBSITE
+        //     Riak (canvas) berlapis 3 warna; intro "terbuka" lewat mask lingkaran
+        //     yang tersembunyi di bawah pita air, sehingga website muncul di
+        //     belakang riak yang melebar.
+        // ---------------------------------------------------------
+        const AQ = { IMPACT: GEO_ANT + GEO_FALL, DUR: 1.5 };
+        let aqExiting = false, aqRaf = null, aqStart = 0, aqLast = 0, aqSplashed = false;
+        let aqP = { x: 0, y: 0 }, aqParts = [], aqRmax = 0;
+        let aqCanvas = null, aqCtx = null, aqW = 0, aqH = 0, aqDpr = 1;
+
+        function aqPath(g, cx, cy, R, t) {
+            const N = 110;
+            for (let i = 0; i <= N; i++) {
+                const a = i / N * Math.PI * 2;
+                const w = 7 * (Math.sin(3 * a + 2.3 * t) + .6 * Math.sin(5 * a - 1.9 * t + 1) + .4 * Math.sin(8 * a + 3 * t)) / 2;
+                const rr = Math.max(0, R + w * Math.min(1, R / 60));
+                const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+                i ? g.lineTo(x, y) : g.moveTo(x, y);
+            }
+            g.closePath();
+        }
+        function aqRing(g, cx, cy, rIn, rOut, t) {
+            if (rOut <= 0) return;
+            g.beginPath();
+            aqPath(g, cx, cy, rOut, t);
+            if (rIn > 0) aqPath(g, cx, cy, rIn, t);
+            g.fill('evenodd');
+        }
+        function aqStroke(g, cx, cy, R, t, style, w) {
+            if (R <= 2) return;
+            g.beginPath(); aqPath(g, cx, cy, R, t);
+            g.strokeStyle = style; g.lineWidth = w; g.stroke();
+        }
+        function aqSetMask(el, r) {
+            if (r === null) {
+                el.style.removeProperty('mask-image');
+                el.style.removeProperty('-webkit-mask-image');
+                return;
+            }
+            const v = `radial-gradient(circle at ${aqP.x.toFixed(1)}px ${aqP.y.toFixed(1)}px, transparent ${r.toFixed(1)}px, #000 ${(r + 1).toFixed(1)}px)`;
+            el.style.setProperty('mask-image', v);
+            el.style.setProperty('-webkit-mask-image', v);
+        }
+
+        function playSplashAudio() {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(700, now);
+                o.frequency.exponentialRampToValueAtTime(140, now + .28);
+                g.gain.setValueAtTime(.001, now);
+                g.gain.exponentialRampToValueAtTime(.22, now + .015);
+                g.gain.exponentialRampToValueAtTime(.001, now + .34);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(now); o.stop(now + .36);
+
+                const len = Math.floor(ctx.sampleRate * .6);
+                const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+                const src = ctx.createBufferSource(); src.buffer = buf;
+                const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .8;
+                bp.frequency.setValueAtTime(1800, now);
+                bp.frequency.exponentialRampToValueAtTime(500, now + .5);
+                const ng = ctx.createGain(); ng.gain.value = .35;
+                src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+                src.start(now);
+            } catch (e) {}
+        }
+
+        function aqFrame(now) {
+            const te = (now - aqStart) / 1000;
+            const dt = Math.min(.05, (now - aqLast) / 1000);
+            aqLast = now;
+            const g = aqCtx, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+            g.setTransform(aqDpr, 0, 0, aqDpr, 0, 0);
+            g.clearRect(0, 0, aqW, aqH);
+
+            const tr = te - AQ.IMPACT;
+            const introEl = document.getElementById('cinematic-intro');
+
+            if (tr >= 0 && !aqSplashed) {
+                aqSplashed = true;
+                const cols = ['#8ED8F2', '#1E88C7', '#FFFFFF', '#0E6BA8'];
+                for (let i = 0; i < 26; i++) {
+                    const ang = -Math.PI * (.08 + .84 * Math.random());
+                    const sp = 260 + Math.random() * 460;
+                    aqParts.push({ x: aqP.x, y: aqP.y, vx: Math.cos(ang) * sp * .85, vy: Math.sin(ang) * sp,
+                                   r: 3 + Math.random() * 6.5, life: 0, max: .7 + Math.random() * .55, c: cols[i % 4] });
+                }
+                document.body.classList.add('site-entering');
+                playSplashAudio();
+                const w = document.getElementById('water-fill-bar');
+                if (w) {
+                    const h = w.style.height;
+                    w.style.transition = 'none'; w.style.height = '0%'; void w.offsetWidth; w.style.transition = '';
+                    setTimeout(() => { w.style.height = h; }, 550);
+                }
+            }
+
+            if (tr >= 0) {
+                const u = clamp(tr / AQ.DUR);
+                const r = aqRmax * (1 - Math.pow(1 - u, 1.8));
+                const { x, y } = aqP;
+
+                // kilatan benturan
+                if (tr < .35) {
+                    const k = tr / .35;
+                    const gr = g.createRadialGradient(x, y, 0, x, y, 40 + 200 * k);
+                    gr.addColorStop(0, `rgba(255,255,255,${(.7 * (1 - k)).toFixed(3)})`);
+                    gr.addColorStop(1, 'rgba(255,255,255,0)');
+                    g.fillStyle = gr; g.beginPath(); g.arc(x, y, 40 + 200 * k, 0, Math.PI * 2); g.fill();
+                }
+
+                // 3 lapis riak air
+                g.fillStyle = 'rgba(142,216,242,.55)'; aqRing(g, x, y, r + 22, r + 110, te);
+                g.fillStyle = 'rgba(30,136,199,.88)';  aqRing(g, x, y, r - 6, r + 48, te);
+                g.fillStyle = '#0E6BA8';               aqRing(g, x, y, Math.max(0, r - 46), r + 22, te);
+                // buih di tepi
+                aqStroke(g, x, y, r + 110, te, 'rgba(255,255,255,.8)', 3);
+                aqStroke(g, x, y, r + 48, te, 'rgba(255,255,255,.45)', 2);
+                aqStroke(g, x, y, r - 46, te, 'rgba(255,255,255,.5)', 2.5);
+
+                // lubang pada intro (tersembunyi di bawah pita biru tua)
+                aqSetMask(introEl, r);
+            }
+
+            // percikan
+            aqParts.forEach(p => {
+                p.life += dt; p.vy += 1500 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+                const a = 1 - p.life / p.max;
+                if (a <= 0) return;
+                g.globalAlpha = a; g.fillStyle = p.c;
+                g.beginPath(); g.arc(p.x, p.y, p.r * (.6 + .4 * a), 0, Math.PI * 2); g.fill();
+            });
+            g.globalAlpha = 1;
+
+            if (tr >= AQ.DUR) aqFinish();
+        }
+
+        function aqFinish() {
+            if (aqRaf) cancelAnimationFrame(aqRaf);
+            aqRaf = null;
+            aqExiting = false;
+            const introEl = document.getElementById('cinematic-intro');
+            introEl.style.transition = 'none';
+            introEl.classList.add('intro-hidden');
+            aqSetMask(introEl, null);
+            introEl.classList.remove('geo-leaving');
+            aqCanvas.style.display = 'none';
+            aqCtx.clearRect(0, 0, aqW, aqH);
+            document.body.style.overflow = '';
+            geoStop();
+            setTimeout(() => document.body.classList.remove('site-entering'), 2000);
+        }
+
+        function geoBeginExit() {
+            const introEl = document.getElementById('cinematic-intro');
+            if (aqExiting || !introEl || introEl.classList.contains('intro-hidden')) return;
+            aqExiting = true;
+            clearTimeout(introAutoTimeout);
+            geoInit();
+
+            // titik jatuh: tepat di bawah posisi tetes saat ini
+            const svg = document.getElementById('geo-svg');
+            const m = svg.getScreenCTM();
+            const W = window.innerWidth, H = window.innerHeight;
+            const st0 = geoState(geoCurT);
+            const dropY = m.f - st0.Y * m.d;
+            const px = m.e + st0.X * m.a;
+            const py = Math.min(H - 30, Math.max(m.f + 235 * m.d, dropY + 100 * m.d));
+            geoFall = Math.max(60, (py - dropY) / m.d);
+            aqP = { x: px, y: py };
+
+            aqCanvas = document.getElementById('aqua-canvas');
+            aqDpr = Math.min(2, window.devicePixelRatio || 1);
+            aqW = W; aqH = H;
+            aqCanvas.width = Math.round(W * aqDpr);
+            aqCanvas.height = Math.round(H * aqDpr);
+            aqCtx = aqCanvas.getContext('2d');
+            aqCanvas.style.display = 'block';
+
+            const D = Math.max(Math.hypot(px, py), Math.hypot(W - px, py), Math.hypot(px, H - py), Math.hypot(W - px, H - py));
+            aqRmax = D + 66;
+            aqParts = []; aqSplashed = false;
+
+            introEl.classList.add('geo-leaving');
+            geoExitT0 = geoCurT;
+            aqStart = performance.now(); aqLast = aqStart;
+            const loop = now => { aqFrame(now); if (aqExiting) aqRaf = requestAnimationFrame(loop); };
+            aqRaf = requestAnimationFrame(loop);
+        }
+
+        function geoResetExit() {
+            geoExitT0 = null; aqExiting = false;
+            if (aqRaf) { cancelAnimationFrame(aqRaf); aqRaf = null; }
+            const cv = document.getElementById('aqua-canvas');
+            if (cv) cv.style.display = 'none';
+            document.body.classList.remove('site-entering');
+            const el = document.getElementById('cinematic-intro');
+            if (el) {
+                el.classList.remove('geo-leaving');
+                aqSetMask(el, null);
+                el.style.transition = 'none';
+                requestAnimationFrame(() => { el.style.transition = ''; });
+            }
+        }
+
+        function startIntroSequence() {
+            const introEl = document.getElementById('cinematic-intro');
+            const progressBar = document.getElementById('intro-progress-bar');
+            if (!introEl) return;
+
+            // Reset animasi progress bar jika diputar ulang
+            if (progressBar) {
+                progressBar.classList.remove('intro-progress-fill');
+                void progressBar.offsetWidth;
+                progressBar.classList.add('intro-progress-fill');
+            }
+
+            geoResetExit();
+            introEl.classList.remove('intro-hidden');
+            document.body.style.overflow = 'hidden';
+
+            geoStart();
+
+            clearTimeout(introAutoTimeout);
+            introAutoTimeout = setTimeout(() => {
+                enterMainApp();
+            }, GEO_TOTAL_MS);
+        }
+
+        function enterMainApp() {
+            geoBeginExit();
+        }
+
+        function replayIntro() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            startIntroSequence();
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const today = new Date().toDateString();
+                    if (parsed.date !== today) {
+                        appState.date = today;
+                        appState.weightKg = parsed.weightKg || 60;
+                        appState.activityBonus = parsed.activityBonus || 0;
+                        appState.dailyTarget = parsed.dailyTarget || 2100;
+                        appState.logs = [];
+                        appState.reminderMinutes = parsed.reminderMinutes || 45;
+                        saveState();
+                    } else {
+                        appState = { ...appState, ...parsed };
+                    }
+                }
+            } catch (err) {
+                console.error('Gagal memuat state:', err);
+            }
+
+            document.getElementById('interval-select').value = appState.reminderMinutes;
+            secondsRemaining = appState.reminderMinutes * 60;
+            updateTimerDisplay();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.error('Gagal menyimpan state:', err);
+            }
+        }
+
+        function formatNumberID(num) {
+            return num.toLocaleString('id-ID');
+        }
+
+        function updateDateDisplay() {
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('current-date-badge').textContent = new Date().toLocaleDateString('id-ID', options);
+        }
+
+        // ---------------------------------------------------------
+        // 4. KALKULATOR BERAT BADAN & TAKARAN MINIMAL / OPTIMAL / AMAN
+        // ---------------------------------------------------------
+        function calculateHydrationBounds(weightKg, activityBonus) {
+            const w = Math.max(30, Math.min(150, parseInt(weightKg, 10) || 60));
+            const act = parseInt(activityBonus, 10) || 0;
+            const minMl = Math.round((w * 30) / 50) * 50;
+            const optMl = Math.round(((w * 35) + act) / 50) * 50;
+            const maxMl = Math.round(((w * 50) + act) / 50) * 50;
+            return { weight: w, activity: act, minMl, optMl, maxMl };
+        }
+
+        function syncCalculatorInputsFromState() {
+            document.getElementById('calc-weight-input').value = appState.weightKg;
+            document.getElementById('calc-weight-slider').value = appState.weightKg;
+            updateActivityButtonsUI(appState.activityBonus);
+            renderWeightCalculatorCards();
+        }
+
+        function updateWeightCalculator(val) {
+            const w = Math.max(30, Math.min(150, parseInt(val, 10) || 60));
+            appState.weightKg = w;
+            document.getElementById('calc-weight-input').value = w;
+            document.getElementById('calc-weight-slider').value = w;
+            saveState();
+            renderWeightCalculatorCards();
+            renderAll();
+        }
+
+        function setActivityLevel(bonusMl) {
+            appState.activityBonus = bonusMl;
+            updateActivityButtonsUI(bonusMl);
+            saveState();
+            renderWeightCalculatorCards();
+            renderAll();
+        }
+
+        function updateActivityButtonsUI(activeBonus) {
+            [0, 350, 700].forEach(val => {
+                const btn = document.getElementById(`act-btn-${val}`);
+                if (!btn) return;
+                if (val === activeBonus) {
+                    btn.className = 'p-2.5 rounded-2xl border text-left transition bg-white border-mineral text-ink shadow-2xs';
+                } else {
+                    btn.className = 'p-2.5 rounded-2xl border text-left transition bg-paper border-stone text-muted hover:text-ink';
+                }
+            });
+        }
+
+        function renderWeightCalculatorCards() {
+            const bounds = calculateHydrationBounds(appState.weightKg, appState.activityBonus);
+
+            document.querySelectorAll('.weight-echo').forEach(el => el.textContent = bounds.weight);
+            document.getElementById('act-echo').textContent = formatNumberID(bounds.activity);
+
+            document.getElementById('res-min-ml').textContent = formatNumberID(bounds.minMl);
+            document.getElementById('res-opt-ml').textContent = formatNumberID(bounds.optMl);
+            document.getElementById('res-max-ml').textContent = formatNumberID(bounds.maxMl);
+
+            document.getElementById('res-min-glasses').textContent = (bounds.minMl / 250).toFixed(1).replace('.', ',').replace(',0', '');
+            document.getElementById('res-opt-glasses').textContent = (bounds.optMl / 250).toFixed(1).replace('.', ',').replace(',0', '');
+            document.getElementById('res-opt-bottles').textContent = (bounds.optMl / 600).toFixed(1).replace('.', ',').replace(',0', '');
+            document.getElementById('res-max-glasses').textContent = Math.round(bounds.maxMl / 250);
+
+            document.getElementById('btn-apply-target-label').textContent = `${formatNumberID(bounds.optMl)} ml`;
+        }
+
+        function applyWeightCalculationToTracker() {
+            const bounds = calculateHydrationBounds(appState.weightKg, appState.activityBonus);
+            appState.dailyTarget = bounds.optMl;
+            saveState();
+            renderAll();
+            showToast(`Target harian disesuaikan untuk berat ${bounds.weight} kg menjadi ${formatNumberID(bounds.optMl)} ml.`, 'success');
+        }
+
+        // ---------------------------------------------------------
+        // 5. LOGIKA PENCATATAN ASUPAN AIR
+        // ---------------------------------------------------------
+        function getTotalIntake() {
+            return appState.logs.reduce((acc, item) => acc + item.amount, 0);
+        }
+
+        function getCurrentPercentage() {
+            return Math.round((getTotalIntake() / appState.dailyTarget) * 100);
+        }
+
+        function addWater(amount, label = 'Minum Air') {
+            const val = parseInt(amount, 10);
+            if (isNaN(val) || val <= 0) return;
+
+            const prevTotal = getTotalIntake();
+            const bounds = calculateHydrationBounds(appState.weightKg, appState.activityBonus);
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+            appState.logs.unshift({
+                id: Date.now(),
+                amount: val,
+                label: label,
+                time: timeStr
+            });
+
+            saveState();
+            
+            // Otomatis arahkan tab anatomi jika pengguna melewati batas aman atau mencapai optimal
+            const newTotal = getTotalIntake();
+            if (newTotal > bounds.maxMl) {
+                bodyPerspective = 'overhydrated';
+                updatePerspectiveTabsUI('overhydrated');
+            } else if (!userManuallySwitchedTab && newTotal >= bounds.minMl) {
+                bodyPerspective = 'hydrated';
+                updatePerspectiveTabsUI('hydrated');
+            }
+
+            renderAll();
+            playWaterDropAudio();
+
+            if (appState.reminderActive) {
+                secondsRemaining = appState.reminderMinutes * 60;
+                updateTimerDisplay();
+            }
+
+            if (newTotal > bounds.maxMl) {
+                showToast(`Peringatan: Asupan (${formatNumberID(newTotal)} ml) melebihi batas aman harian (${formatNumberID(bounds.maxMl)} ml).`, 'warning');
+            } else if (prevTotal < appState.dailyTarget && newTotal >= appState.dailyTarget) {
+                showToast(`Target optimal ${formatNumberID(appState.dailyTarget)} ml telah terpenuhi!`, 'success');
+            } else {
+                showToast(`Tercatat +${formatNumberID(val)} ml (${label}).`, 'info');
+            }
+        }
+
+        function handleCustomWater(e) {
+            e.preventDefault();
+            const input = document.getElementById('custom-ml-input');
+            const val = parseInt(input.value, 10);
+            if (!val || val < 10) {
+                showToast('Masukkan volume minimal 10 ml.', 'warning');
+                return;
+            }
+            addWater(val, 'Takaran Kustom');
+            input.value = '';
+        }
+
+        function undoLastIntake() {
+            if (appState.logs.length === 0) return;
+            const removed = appState.logs.shift();
+            saveState();
+            renderAll();
+            showToast(`Membatalkan catatan +${formatNumberID(removed.amount)} ml.`, 'info');
+        }
+
+        function deleteLog(id) {
+            appState.logs = appState.logs.filter(item => item.id !== id);
+            saveState();
+            renderAll();
+            showToast('Satu catatan dihapus.', 'info');
+        }
+
+        function resetTodayLogs() {
+            if (appState.logs.length === 0) return;
+            appState.logs = [];
+            saveState();
+            renderAll();
+            showToast('Catatan hari ini telah dikosongkan.', 'info');
+        }
+
+        // ---------------------------------------------------------
+        // 6. RENDER UI UTAMA & MODUL ANATOMI TUBUH
+        // ---------------------------------------------------------
+        function renderAll() {
+            const totalMl = getTotalIntake();
+            const targetMl = appState.dailyTarget;
+            const bounds = calculateHydrationBounds(appState.weightKg, appState.activityBonus);
+            const pct = getCurrentPercentage();
+            const clampedPct = Math.min(pct, 100);
+
+            // Update teks & bejana air
+            document.getElementById('percentage-display').textContent = `${pct}%`;
+            document.getElementById('current-ml-display').textContent = formatNumberID(totalMl);
+            document.getElementById('target-ml-display').textContent = formatNumberID(targetMl);
+            document.getElementById('header-target-text').textContent = `${formatNumberID(targetMl)} ml`;
+            document.getElementById('water-fill-bar').style.height = `${clampedPct}%`;
+
+            // Update label zona minimal & maksimal aman
+            document.getElementById('zone-min-label').textContent = `${formatNumberID(bounds.minMl)} ml`;
+            document.getElementById('zone-max-label').textContent = `${formatNumberID(bounds.maxMl)} ml`;
+
+            const zoneBar = document.getElementById('zone-progress-bar');
+            const maxBarPct = Math.min(Math.round((totalMl / bounds.maxMl) * 100), 100);
+            zoneBar.style.width = `${maxBarPct}%`;
+
+            // Hitung gelas (1 gelas = 250 ml)
+            const glassesDone = (totalMl / 250).toFixed(1).replace('.0', '');
+            const glassesTarget = Math.ceil(targetMl / 250);
+            document.getElementById('glass-count').textContent = glassesDone;
+            document.getElementById('glass-target').textContent = glassesTarget;
+
+            // Sisa target & status narasi berdasarkan 3 zona (Kurang / Optimal / Kelebihan)
+            const remaining = Math.max(targetMl - totalMl, 0);
+            const remainingEl = document.getElementById('remaining-ml-text');
+            const phaseBadge = document.getElementById('hydration-phase-badge');
+            const statusMsg = document.getElementById('hydration-status-msg');
+            const waterFillEl = document.getElementById('water-fill-bar');
+
+            if (totalMl > bounds.maxMl) {
+                // ZONA KELEBIHAN / OVERHIDRASI
+                remainingEl.textContent = `+${formatNumberID(totalMl - bounds.maxMl)} ml di atas batas`;
+                remainingEl.className = 'text-crimsonwarm font-semibold text-sm';
+                phaseBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Waspada Kelebihan`;
+                phaseBadge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-crimsonwarm-light text-crimsonwarm';
+                statusMsg.textContent = `Asupan Anda melampaui ambang aman harian (${formatNumberID(bounds.maxMl)} ml). Hentikan minum sementara agar ginjal tidak kelebihan beban dan kadar natrium darah tetap seimbang.`;
+                zoneBar.className = 'h-full bg-crimsonwarm transition-all duration-500';
+                waterFillEl.style.background = 'linear-gradient(180deg, #DC2626 0%, #991B1B 100%)';
+            } else if (totalMl >= bounds.minMl) {
+                // ZONA OPTIMAL (MINIMAL TERPENUHI HINGGA BATAS AMAN)
+                waterFillEl.style.background = 'linear-gradient(180deg, #1E88C7 0%, #0E6BA8 100%)';
+                zoneBar.className = 'h-full bg-sage transition-all duration-500';
+                if (totalMl >= targetMl) {
+                    remainingEl.textContent = 'Target optimal tercapai';
+                    remainingEl.className = 'text-sage font-semibold text-sm';
+                    phaseBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Terhidrasi Optimal`;
+                    phaseBadge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-sage-light text-sage';
+                    statusMsg.textContent = 'Keseimbangan cairan Anda berada pada zona optimal. Seluruh organ mendapatkan dukungan hidrasi penuh tanpa risiko pengenceran elektrolit.';
+                } else {
+                    remainingEl.textContent = `${formatNumberID(remaining)} ml ke optimal`;
+                    remainingEl.className = 'text-mineral font-semibold text-sm';
+                    phaseBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Minimal Terpenuhi`;
+                    phaseBadge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-sage-light text-sage';
+                    statusMsg.textContent = `Takaran minimal (${formatNumberID(bounds.minMl)} ml) sudah terlewati! Tambah ${formatNumberID(remaining)} ml lagi secara bertahap untuk mencapai target optimal.`;
+                }
+            } else {
+                // ZONA KURANG DARI MINIMAL
+                waterFillEl.style.background = 'linear-gradient(180deg, #1E88C7 0%, #0E6BA8 100%)';
+                zoneBar.className = 'h-full bg-amberwarm transition-all duration-500';
+                const toMin = bounds.minMl - totalMl;
+                remainingEl.textContent = `${formatNumberID(toMin)} ml ke minimal`;
+                remainingEl.className = 'text-amberwarm font-semibold text-sm';
+
+                if (totalMl === 0) {
+                    phaseBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Belum Dimulai`;
+                    phaseBadge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amberwarm-light text-amberwarm';
+                    statusMsg.textContent = `Takaran minimal Anda adalah ${formatNumberID(bounds.minMl)} ml/hari. Mulailah dengan segelas air putih untuk mengaktifkan sirkulasi darah.`;
+                } else {
+                    phaseBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Di Bawah Minimal`;
+                    phaseBadge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amberwarm-light text-amberwarm';
+                    statusMsg.textContent = `Masih perlu ${formatNumberID(toMin)} ml lagi untuk mencapai batas minimal harian (${formatNumberID(bounds.minMl)} ml) agar organ tidak mengalami dehidrasi ringan.`;
+                }
+            }
+
+            // Tombol Undo & Hapus Semua
+            document.getElementById('btn-undo').disabled = appState.logs.length === 0;
+            const btnReset = document.getElementById('btn-reset-logs');
+            btnReset.classList.toggle('hidden', appState.logs.length === 0);
+
+            renderLogs();
+            renderBodyAnatomyModule(pct, totalMl, bounds);
+        }
+
+        function renderLogs() {
+            const container = document.getElementById('logs-container');
+            if (appState.logs.length === 0) {
+                container.innerHTML = `
+                    <div class="h-40 flex flex-col items-center justify-center text-center p-4 rounded-2xl bg-paper border border-dashed border-stone">
+                        <p class="text-sm font-medium text-ink">Belum ada catatan minum</p>
+                        <p class="text-xs text-muted mt-1">Pilih takaran di samping untuk mulai mencatat asupan air Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = appState.logs.map(log => `
+                <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-paper hover:bg-mineral-light/40 border border-stone/70 transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-2 h-2 rounded-full bg-mineral"></span>
+                        <div>
+                            <p class="text-sm font-semibold text-ink">+${formatNumberID(log.amount)} ml <span class="font-normal text-muted text-xs">— ${log.label}</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-medium text-muted">${log.time}</span>
+                        <button onclick="deleteLog(${log.id})" title="Hapus" class="p-1 text-muted hover:text-rose-600 rounded-lg transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---------------------------------------------------------
+        // 7. LOGIKA INTERAKTIF MODUL "DAMPAK PADA TUBUH"
+        // ---------------------------------------------------------
+        function selectOrgan(organId) {
+            selectedOrganId = organId;
+            const bounds = calculateHydrationBounds(appState.weightKg, appState.activityBonus);
+            renderBodyAnatomyModule(getCurrentPercentage(), getTotalIntake(), bounds);
+        }
+
+        function switchBodyPerspective(mode) {
+            userManuallySwitchedTab = true;
+            bodyPerspective = mode;
+            updatePerspectiveTabsUI(mode);
+            const bounds = calculateHydrationBounds(appState.weightKg, appState.activityBonus);
+            renderBodyAnatomyModule(getCurrentPercentage(), getTotalIntake(), bounds);
+        }
+
+        function updatePerspectiveTabsUI(mode) {
+            const tabs = {
+                dehydrated: document.getElementById('tab-dehydrated'),
+                hydrated: document.getElementById('tab-hydrated'),
+                overhydrated: document.getElementById('tab-overhydrated')
+            };
+            Object.entries(tabs).forEach(([key, el]) => {
+                if (!el) return;
+                if (key === mode) {
+                    el.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-ink shadow-xs border border-stone/60 transition flex items-center gap-1.5';
+                } else {
+                    el.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink transition flex items-center gap-1.5';
+                }
+            });
+        }
+
+        function renderBodyAnatomyModule(currentPct, totalMl = 0, bounds = null) {
+            if (!bounds) {
+                bounds = calculateHydrationBounds(appState.weightKg, appState.activityBonus);
+            }
+
+            // 1. Update Banner Ringkasan Perspektif (Kekurangan / Optimal / Kelebihan)
+            const meta = PERSPECTIVE_META[bodyPerspective];
+            const banner = document.getElementById('perspective-summary-banner');
+            banner.className = meta.bannerClass;
+            const badgeEl = document.getElementById('perspective-badge');
+            badgeEl.textContent = meta.badge;
+            badgeEl.className = meta.badgeClass;
+            document.getElementById('perspective-headline').textContent = meta.headline;
+            document.getElementById('perspective-overview').textContent = meta.overview;
+            const signEl = document.getElementById('perspective-clinical-sign');
+            signEl.textContent = meta.clinicalSign;
+            signEl.className = meta.signClass;
+
+            // 2. Update tinggi & warna air pada siluet tubuh SVG
+            const clampedPct = Math.min(currentPct, 100);
+            const stop1 = document.getElementById('svg-fill-stop-1');
+            const stop2 = document.getElementById('svg-fill-stop-2');
+            stop1.setAttribute('offset', `${clampedPct}%`);
+            stop2.setAttribute('offset', `${Math.min(clampedPct + 8, 100)}%`);
+
+            let svgTint = '#0E6BA8';
+            if (bodyPerspective === 'dehydrated') svgTint = '#B45309';
+            if (bodyPerspective === 'overhydrated') svgTint = '#991B1B';
+            if (bodyPerspective === 'hydrated') svgTint = '#2D6A4F';
+
+            stop1.setAttribute('stop-color', svgTint);
+            stop2.setAttribute('stop-color', svgTint);
+            document.getElementById('body-overall-sync').textContent = `Asupan: ${formatNumberID(totalMl)} ml (${currentPct}%)`;
+
+            // 3. Update warna titik hotspot pada SVG berdasarkan perspektif aktif
+            Object.values(ORGANS_DATA).forEach(organ => {
+                const hotspotEl = document.getElementById(`hotspot-${organ.id}`);
+                if (!hotspotEl) return;
+                const circles = hotspotEl.querySelectorAll('circle');
+                const isSelected = organ.id === selectedOrganId;
+
+                circles[0].setAttribute('fill', svgTint);
+                circles[1].setAttribute('fill', svgTint);
+                circles[1].setAttribute('r', isSelected ? '9' : '6.5');
+                circles[1].setAttribute('stroke', isSelected ? '#1A1D1E' : '#FFFFFF');
+            });
+
+            // 4. Render Panel Detail Organ Terpilih
+            const organ = ORGANS_DATA[selectedOrganId];
+            const isOverLimit = totalMl > bounds.maxMl;
+            const isOrganOptimal = currentPct >= organ.thresholdPct && !isOverLimit;
+
+            document.getElementById('detail-organ-icon').innerHTML = organ.icon;
+            document.getElementById('detail-organ-subtitle').textContent = organ.subtitle;
+            document.getElementById('detail-organ-title').textContent = organ.title;
+            document.getElementById('detail-organ-threshold').textContent = `${organ.thresholdPct}% dari target optimal`;
+
+            const panel = document.getElementById('organ-detail-panel');
+            const descEl = document.getElementById('detail-organ-description');
+            const sympLabel = document.getElementById('detail-symptom-label');
+            const sympEl = document.getElementById('detail-organ-symptoms');
+            const statusBadge = document.getElementById('detail-organ-live-status');
+            const actionHint = document.getElementById('detail-organ-action-hint');
+
+            if (bodyPerspective === 'dehydrated') {
+                descEl.textContent = organ.dehydratedDesc;
+                sympLabel.textContent = 'Gejala Kekurangan Cairan pada Organ Ini:';
+                sympEl.textContent = organ.dehydratedSymptoms;
+                panel.className = 'rounded-3xl p-6 sm:p-7 bg-amberwarm-light/40 border border-amberwarm/25 transition-all';
+            } else if (bodyPerspective === 'overhydrated') {
+                descEl.textContent = organ.overhydratedDesc;
+                sympLabel.textContent = 'Dampak Kelebihan Air / Hiponatremia pada Organ Ini:';
+                sympEl.textContent = organ.overhydratedSymptoms;
+                panel.className = 'rounded-3xl p-6 sm:p-7 bg-crimsonwarm-light/35 border border-crimsonwarm/25 transition-all';
+            } else {
+                descEl.textContent = organ.hydratedDesc;
+                sympLabel.textContent = 'Manfaat Fisiologis Saat Hidrasi Terjaga:';
+                sympEl.textContent = organ.hydratedSymptoms;
+                panel.className = 'rounded-3xl p-6 sm:p-7 bg-sage-light/45 border border-sage/25 transition-all';
+            }
+
+            if (isOverLimit) {
+                statusBadge.textContent = '▲ Melebihi Batas Aman';
+                statusBadge.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-full bg-crimsonwarm-light text-crimsonwarm border border-crimsonwarm/20';
+                actionHint.textContent = 'Kurangi asupan cairan sementara untuk menjaga keseimbangan natrium';
+                actionHint.className = 'font-semibold text-crimsonwarm';
+            } else if (isOrganOptimal) {
+                statusBadge.textContent = '● Dukungan Optimal';
+                statusBadge.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-full bg-sage-light text-sage border border-sage/20';
+                actionHint.textContent = '✓ Ambang hidrasi organ ini telah tercapai hari ini';
+                actionHint.className = 'font-semibold text-sage';
+            } else {
+                const neededPct = organ.thresholdPct - currentPct;
+                statusBadge.textContent = '○ Perlu Tambahan Cairan';
+                statusBadge.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-muted border border-stone';
+                actionHint.textContent = `Tambah sekitar ${neededPct}% asupan lagi untuk mendukung organ ini`;
+                actionHint.className = 'font-medium text-mineral';
+            }
+
+            // 5. Render Grid 6 Kartu Organ
+            const gridContainer = document.getElementById('organs-grid');
+            gridContainer.innerHTML = Object.values(ORGANS_DATA).map(item => {
+                const isSelected = item.id === selectedOrganId;
+                const isDone = currentPct >= item.thresholdPct && !isOverLimit;
+
+                let statusPill = `${item.thresholdPct}%`;
+                let pillClass = isSelected ? 'bg-white/15 text-white/80' : 'bg-white text-muted border border-stone';
+
+                if (isOverLimit) {
+                    statusPill = 'Waspada';
+                    pillClass = isSelected ? 'bg-crimsonwarm text-white' : 'bg-crimsonwarm-light text-crimsonwarm';
+                } else if (isDone) {
+                    statusPill = 'Optimal';
+                    pillClass = isSelected ? 'bg-sage text-white' : 'bg-sage-light text-sage';
+                }
+
+                return `
+                    <button type="button" onclick="selectOrgan('${item.id}')" 
+                        class="p-3.5 rounded-2xl text-left border transition-all flex flex-col justify-between gap-2.5
+                        ${isSelected 
+                            ? 'bg-ink text-white border-ink shadow-sm' 
+                            : 'bg-paper hover:bg-white text-ink border-stone'}">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="${isSelected ? 'text-white' : 'text-mineral'}">${item.icon}</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${pillClass}">
+                                ${statusPill}
+                            </span>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-xs block">${item.shortName}</span>
+                            <span class="text-[10px] ${isSelected ? 'text-white/70' : 'text-muted'} line-clamp-1">${item.subtitle}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ---------------------------------------------------------
+        // 8. PENGATURAN TARGET HARIAN & SINKRONISASI MODAL
+        // ---------------------------------------------------------
+        function openTargetModal() {
+            document.getElementById('input-daily-target').value = appState.dailyTarget;
+            document.getElementById('modal-weight-slider').value = appState.weightKg;
+            document.getElementById('modal-weight-input').value = appState.weightKg;
+            document.getElementById('modal-activity-select').value = appState.activityBonus;
+            recalculateModalPreview();
+
+            const modal = document.getElementById('target-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function syncModalWeight(val) {
+            const w = Math.max(30, Math.min(150, parseInt(val, 10) || 60));
+            document.getElementById('modal-weight-slider').value = w;
+            document.getElementById('modal-weight-input').value = w;
+            document.getElementById('modal-weight-badge').textContent = `${w} kg`;
+            recalculateModalPreview();
+        }
+
+        function recalculateModalPreview() {
+            const w = document.getElementById('modal-weight-input').value;
+            const act = document.getElementById('modal-activity-select').value;
+            const bounds = calculateHydrationBounds(w, act);
+
+            document.getElementById('modal-weight-badge').textContent = `${bounds.weight} kg`;
+            document.getElementById('modal-calc-min').textContent = `${formatNumberID(bounds.minMl)} ml`;
+            document.getElementById('modal-calc-opt').textContent = `${formatNumberID(bounds.optMl)} ml`;
+            document.getElementById('modal-calc-max').textContent = `${formatNumberID(bounds.maxMl)} ml`;
+            document.getElementById('modal-btn-opt-val').textContent = `${formatNumberID(bounds.optMl)} ml`;
+        }
+
+        function applyModalCalcToInput() {
+            const w = parseInt(document.getElementById('modal-weight-input').value, 10) || 60;
+            const act = parseInt(document.getElementById('modal-activity-select').value, 10) || 0;
+            const bounds = calculateHydrationBounds(w, act);
+            document.getElementById('input-daily-target').value = bounds.optMl;
+        }
+
+        function closeTargetModal() {
+            const modal = document.getElementById('target-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveDailyTarget() {
+            const val = parseInt(document.getElementById('input-daily-target').value, 10);
+            if (isNaN(val) || val < 500 || val > 8000) {
+                showToast('Masukkan target antara 500 ml hingga 8.000 ml.', 'warning');
+                return;
+            }
+            appState.weightKg = parseInt(document.getElementById('modal-weight-input').value, 10) || appState.weightKg;
+            appState.activityBonus = parseInt(document.getElementById('modal-activity-select').value, 10) || 0;
+            appState.dailyTarget = val;
+
+            syncCalculatorInputsFromState();
+            saveState();
+            renderAll();
+            closeTargetModal();
+            showToast(`Target harian diperbarui menjadi ${formatNumberID(val)} ml.`, 'success');
+        }
+
+        // ---------------------------------------------------------
+        // 8. TIMER PENGINGAT OTOMATIS
+        // ---------------------------------------------------------
+        function toggleReminder() {
+            const checked = document.getElementById('reminder-toggle').checked;
+            appState.reminderActive = checked;
+
+            if (checked && 'Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+
+            const badge = document.getElementById('timer-status-badge');
+            if (checked) {
+                secondsRemaining = appState.reminderMinutes * 60;
+                startCountdown();
+                badge.textContent = 'Aktif';
+                badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-sage-light text-sage';
+                showToast(`Pengingat diaktifkan setiap ${appState.reminderMinutes} menit.`, 'success');
+            } else {
+                stopCountdown();
+                secondsRemaining = appState.reminderMinutes * 60;
+                updateTimerDisplay();
+                badge.textContent = 'Dijeda';
+                badge.className = 'text-xs font-medium px-3 py-1 rounded-full bg-white border border-stone text-muted';
+                showToast('Pengingat otomatis dijeda.', 'info');
+            }
+            saveState();
+        }
+
+        function changeReminderInterval() {
+            const mins = parseInt(document.getElementById('interval-select').value, 10);
+            appState.reminderMinutes = mins;
+            secondsRemaining = mins * 60;
+            updateTimerDisplay();
+            saveState();
+            if (appState.reminderActive) {
+                showToast(`Interval pengingat diatur ke ${mins} menit.`, 'info');
+            }
+        }
+
+        function startCountdown() {
+            stopCountdown();
+            timerInterval = setInterval(() => {
+                secondsRemaining--;
+                if (secondsRemaining <= 0) {
+                    triggerReminder();
+                    secondsRemaining = appState.reminderMinutes * 60;
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function stopCountdown() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(secondsRemaining / 60);
+            const s = secondsRemaining % 60;
+            document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function triggerReminder() {
+            playGentleReminderAudio();
+            const modal = document.getElementById('reminder-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('AquaBalance — Jeda Hidrasi', {
+                    body: 'Waktunya minum segelas air untuk menjaga fokus dan keseimbangan tubuh.'
+                });
+            }
+        }
+
+        function closeReminderModal() {
+            const modal = document.getElementById('reminder-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function drinkFromReminder(amount) {
+            closeReminderModal();
+            addWater(amount, 'Dari Pengingat');
+        }
+
+        // ---------------------------------------------------------
+        // 9. WEB AUDIO API (SUARA TETESAN AIR ORGANIK TANPA FILE EKSTERNAL)
+        // ---------------------------------------------------------
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // Efek suara tetesan air lembut saat mencatat minum
+        function playWaterDropAudio() {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.19);
+            } catch (e) {}
+        }
+
+        // Efek nada lonceng lembut saat waktu pengingat tiba
+        function playGentleReminderAudio() {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+                notes.forEach((freq, idx) => {
+                    const now = ctx.currentTime + idx * 0.16;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.72);
+                });
+            } catch (e) {}
+        }
+
+        function testWaterChime() {
+            playGentleReminderAudio();
+            showToast('Nada pengingat lembut diputar.', 'info');
+        }
+
+        // ---------------------------------------------------------
+        // 10. NOTIFIKASI TOAST EDITORIAL
+        // ---------------------------------------------------------
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let badgeDot = 'bg-mineral';
+            if (type === 'success') badgeDot = 'bg-sage';
+            if (type === 'warning') badgeDot = 'bg-amberwarm';
+
+            toast.className = 'bg-ink text-white px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-3 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full ${badgeDot} shrink-0"></span><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
